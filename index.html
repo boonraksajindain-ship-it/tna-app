@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNA Studio — ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1120;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #a78bfa;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: linear-gradient(180deg, #090e1a 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #061322;
+      border-color: var(--primary);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0 0 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .kpi .label {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .kpi .val {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 4px 0 2px;
+    }
+
+    .kpi .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+
+    .comp-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .comp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .comp-title { font-weight: 700; }
+    .comp-cat {
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .sliders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: center;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .b-high { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .b-med  { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .b-low  { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button.btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: #051220; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #060b14;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .course-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { color: var(--muted); font-size: 0.8rem; }
+
+    @media print {
+      .tabs, .actions, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .kpi, .comp-item, .course-card {
+        background: #fff;
+        color: #000;
+        border-color: #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>TNA Studio — ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม</h1>
+        <p>ประเมินช่องว่างสมรรถนะ (Competency Gap) วิเคราะห์ปัญหาหน้างาน และแนะนำหลักสูตรเฉพาะบุคคลแบบเรียลไทม์</p>
+      </div>
+      <div class="tabs no-print">
+        <button class="tab-btn active" data-tab="survey">1. แบบสำรวจ TNA</button>
+        <button class="tab-btn" data-tab="dashboard">2. แดชบอร์ด &amp; หลักสูตรแนะนำ</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: SURVEY -->
+    <section id="view-survey" class="view active">
+      <div class="card">
+        <h2>ข้อมูลผู้ตอบแบบสำรวจและบริบทการทำงาน</h2>
+        <p class="sub">ระบุข้อมูลพื้นฐานเพื่อให้ระบบปรับคำแนะนำหลักสูตรและระดับความเร่งด่วนให้ตรงกับหน้างาน</p>
+        <div class="grid-3">
+          <div>
+            <label for="empName">ชื่อ - สกุล หรือรหัสพนักงาน</label>
+            <input id="empName" type="text" placeholder="เช่น กิตติพงศ์ / พนักงานปฏิบัติการ" />
+          </div>
+          <div>
+            <label for="empRole">ตำแหน่ง / สายงาน</label>
+            <select id="empRole">
+              <option value="frontline">ปฏิบัติการหน้าร้าน / บริการ / ซัพพลาย</option>
+              <option value="supervisor">หัวหน้างาน / ผู้ควบคุมกะ (Supervisor)</option>
+              <option value="specialist">เจ้าหน้าที่เฉพาะทาง / ผู้ประสานงาน</option>
+              <option value="manager">ผู้จัดการ / หัวหน้าแผนก</option>
+            </select>
+          </div>
+          <div>
+            <label for="learningStyle">รูปแบบการเรียนรู้ที่ถนัด</label>
+            <select id="learningStyle">
+              <option value="hands-on">เน้นลงมือปฏิบัติหน้างาน (On-the-Job / Workshop)</option>
+              <option value="micro">บทเรียนสั้น กระชับ เข้าใจไว (Microlearning)</option>
+              <option value="blended">ผสมผสานทฤษฎี + กรณีศึกษา (Blended)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ส่วนที่ 1: ประเมินช่องว่างสมรรถนะ (Competency Gap Assessment)</h2>
+        <p class="sub">ให้คะแนน 1–5 (1 = น้อยที่สุด, 5 = สูงที่สุด) เปรียบเทียบ <strong>ระดับปัจจุบัน</strong> กับ <strong>ระดับที่งานต้องการ</strong></p>
+        <div id="competencyList"></div>
+      </div>
+
+      <div class="card">
+        <h2>ส่วนที่ 2: การวิเคราะห์ปัญหาหน้างาน (Workplace Problem Analysis)</h2>
+        <p class="sub">ประเมินความถี่และผลกระทบของปัญหาที่พบบ่อย พร้อมระบุสาเหตุหลักที่สังเกตเห็นหน้างาน</p>
+        <div id="problemList"></div>
+
+        <div style="margin-top: 14px;">
+          <label for="problemNotes">บันทึกสถานการณ์จริง / ข้อเสนอแนะเพิ่มเติมจากหน้างาน</label>
+          <textarea id="problemNotes" placeholder="เช่น ช่วงชั่วโมงเร่งด่วนของขาดสต็อกเร็ว หรือการส่งต่อข้อมูลระหว่างกะยังไม่ครบถ้วน..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btnAnalyze">วิเคราะห์ผลและเปิดแดชบอร์ดทันที</button>
+          <button class="btn btn-secondary" id="btnSample">เติมข้อมูลตัวอย่าง</button>
+          <button class="btn btn-secondary" id="btnReset">ล้างค่าทั้งหมด</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DASHBOARD -->
+    <section id="view-dashboard" class="view">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">คะแนน Gap เฉลี่ย</div>
+          <div class="val" id="kpiGap">0.00</div>
+          <div class="hint" id="kpiGapHint">จากเต็ม 4.00 คะแนน</div>
+        </div>
+        <div class="kpi">
+          <div class="label">สมรรถนะที่ต้องเร่งพัฒนา</div>
+          <div class="val" id="kpiCriticalCount">0</div>
+          <div class="hint">ช่องว่าง &ge; 1.5 หรือความจำเป็นสูง</div>
+        </div>
+        <div class="kpi">
+          <div class="label">ดัชนีความรุนแรงปัญหาหน้างาน</div>
+          <div class="val" id="kpiProbScore">0%</div>
+          <div class="hint">ความถี่ &times; ผลกระทบเฉลี่ย</div>
+        </div>
+        <div class="kpi">
+          <div class="label">หลักสูตรที่แนะนำ</div>
+          <div class="val" id="kpiCourseCount">0</div>
+          <div class="hint" id="kpiProfileLabel">ปรับตามโปรไฟล์ผู้ตอบ</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>สรุปช่องว่างสมรรถนะรายด้าน</h2>
+          <p class="sub">เรียงลำดับจากสมรรถนะที่มีช่องว่างระหว่างปัจจุบันกับเป้าหมายมากที่สุด</p>
+          <div id="gapBars"></div>
+        </div>
+
+        <div class="card">
+          <h2>การวิเคราะห์ปัญหาหน้างาน (Priority Matrix)</h2>
+          <p class="sub">ประเมินความเร่งด่วนจากความถี่และผลกระทบต่อคุณภาพงาน/ลูกค้า</p>
+          <table>
+            <thead>
+              <tr>
+                <th>ปัญหาหน้างาน</th>
+                <th>ความถี่</th>
+                <th>ผลกระทบ</th>
+                <th>ระดับ</th>
+              </tr>
+            </thead>
+            <tbody id="problemTableBody"></tbody>
+          </table>
+          <div id="notePreview" style="margin-top: 12px; font-size: 0.86rem; color: var(--muted);"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>คำแนะนำหลักสูตรเฉพาะบุคคล (Personalized Learning Path)</h2>
+        <p class="sub">คัดสรรหลักสูตรตามช่องว่างสมรรถนะ ปัญหาหน้างาน บทบาท และรูปแบบการเรียนรู้ที่เลือก</p>
+        <div id="courseList"></div>
+
+        <div class="actions no-print">
+          <button class="btn btn-primary" id="btnBackSurvey">กลับไปแก้ไขแบบสำรวจ</button>
+          <button class="btn btn-secondary" id="btnExportJson">ดาวน์โหลดผลลัพธ์ (.json)</button>
+          <button class="btn btn-secondary" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "tna_studio_single_file_v1";
+
+    const COMPETENCIES = [
+      {
+        id: "sop_exec",
+        title: "การปฏิบัติตามมาตรฐานและขั้นตอนการทำงาน (SOP & Quality)",
+        cat: "Technical / Operation",
+        tag: "sop",
+        defaultCurrent: 3,
+        defaultTarget: 5
+      },
+      {
+        id: "stock_flow",
+        title: "การบริหารจัดการสต็อก การเติมของ และความต่อเนื่องหน้างาน",
+        cat: "Workflow / Supply",
+        tag: "workflow",
+        defaultCurrent: 3,
+        defaultTarget: 4
+      },
+      {
+        id: "problem_solve",
+        title: "การแก้ปัญหาเฉพาะหน้าและการตัดสินใจหน้างาน",
+        cat: "Critical Thinking",
+        tag: "problem",
+        defaultCurrent: 2,
+        defaultTarget: 4
+      },
+      {
+        id: "comm_handoff",
+        title: "การสื่อสาร ประสานงาน และการส่งต่องานระหว่างทีม/กะ",
+        cat: "Communication",
+        tag: "comm",
+        defaultCurrent: 3,
+        defaultTarget: 4
+      },
+      {
+        id: "digital_tools",
+        title: "การใช้เครื่องมือดิจิทัล ข้อมูล และระบบติดตามงาน",
+        cat: "Digital Literacy",
+        tag: "digital",
+        defaultCurrent: 2,
+        defaultTarget: 4
+      }
+    ];
+
+    const PROBLEMS = [
+      {
+        id: "p_delay",
+        label: "คอขวดหรือความล่าช้าในช่วงเวลาเร่งด่วน",
+        tag: "workflow",
+        freq: 3,
+        impact: 4
+      },
+      {
+        id: "p_error",
+        label: "ความผิดพลาดซ้ำจากความเข้าใจขั้นตอนไม่ตรงกัน",
+        tag: "sop",
+        freq: 3,
+        impact: 4
+      },
+      {
+        id: "p_handoff",
+        label: "ข้อมูลสำคัญตกหล่นระหว่างเปลี่ยนกะหรือส่งต่องาน",
+        tag: "comm",
+        freq: 2,
+        impact: 3
+      },
+      {
+        id: "p_escalate",
+        label: "แก้ไขปัญหาเฉพาะหน้าล่าช้าหรือไม่เป็นไปตามมาตรฐาน",
+        tag: "problem",
+        freq: 2,
+        impact: 4
+      }
+    ];
+
+    const COURSE_CATALOG = [
+      {
+        id: "c1",
+        tag: "sop",
+        title: "Zero-Defect SOP: ทำมาตรฐานงานให้เป็นนิสัยหน้างาน",
+        reason: "ช่วยลดความคลาดเคลื่อนของขั้นตอนและยกระดับคุณภาพงานให้ตรงเกณฑ์สม่ำเสมอ",
+        duration: "3 ชม.",
+        formatMap: {
+          "hands-on": "เวิร์กชอปจำลองสถานการณ์จริง + เช็กลิสต์หน้างาน",
+          "micro": "วิดีโอสั้น 5 นาที/หัวข้อ + แบบทดสอบท้ายจุดตรวจ",
+          "blended": "คู่มือมาตรฐาน + แลกเปลี่ยนกรณีศึกษาหน้างาน"
+        }
+      },
+      {
+        id: "c2",
+        tag: "workflow",
+        title: "Lean Flow & Peak Readiness: จัดการจังหวะและสต็อกไม่ให้สะดุด",
+        reason: "ออกแบบจุดเติมของและลำดับงานล่วงหน้าเพื่อรับมือช่วงพีคและลดคอขวด",
+        duration: "4 ชม.",
+        formatMap: {
+          "hands-on": "จำลองรอบงานพีค + ปรับผังจุดทำงานจริง",
+          "micro": "สรุปสูตรเช็กสต็อกด่วน + การ์ดเตือนจุดวิกฤต",
+          "blended": "วิเคราะห์คอขวด + ทดลองปรับลำดับงานจริง"
+        }
+      },
+      {
+        id: "c3",
+        tag: "problem",
+        title: "Rapid Root-Cause & Action: ตัดสินใจแก้ปัญหาหน้างานอย่างเป็นระบบ",
+        reason: "ฝึกแยกอาการกับสาเหตุที่แท้จริง และเลือกทางแก้ที่ปลอดภัยและรวดเร็ว",
+        duration: "3.5 ชม.",
+        formatMap: {
+          "hands-on": "ฝึกแก้เคสจำลองจากเหตุการณ์จริงแบบจับเวลา",
+          "micro": "ผังตัดสินใจ 4 ขั้นตอน (4-Step Quick Fix)",
+          "blended": "กรอบคิด 5 Whys + ถอดบทเรียนเคสหน้างาน"
+        }
+      },
+      {
+        id: "c4",
+        tag: "comm",
+        title: "Seamless Shift Handoff: สื่อสารชัด ส่งต่องานไม่ตกหล่น",
+        reason: "สร้างรูปแบบการสรุปสถานะงานและจุดเฝ้าระวังให้ทีมรับช่วงต่อเข้าใจตรงกัน",
+        duration: "2.5 ชม.",
+        formatMap: {
+          "hands-on": "ซ้อมส่งต่องานจริงหน้างาน + ตรวจทานจุดบกพร่อง",
+          "micro": "เทมเพลตส่งกะสั้น 1 นาที",
+          "blended": "ฝึกทักษะการสื่อสารกระชับ + โรลเพลย์หน้างาน"
+        }
+      },
+      {
+        id: "c5",
+        tag: "digital",
+        title: "Smart Data & Digital Ops: ใช้ข้อมูลและเครื่องมือดิจิทัลช่วยตัดสินใจ",
+        reason: "อ่านตัวเลขหน้างาน ติดตามสถานะ และใช้เครื่องมือดิจิทัลลดงานซ้ำซ้อน",
+        duration: "3 ชม.",
+        formatMap: {
+          "hands-on": "ทดลองกรอกและอ่านแดชบอร์ดข้อมูลจริง",
+          "micro": "ทริคลัดใช้งานเครื่องมือดิจิทัลรายฟีเจอร์",
+          "blended": "พื้นฐานการอ่านข้อมูล + ปรับใช้กับงานประจำ"
+        }
+      }
+    ];
+
+    function renderSurveyForm() {
+      const compContainer = document.getElementById("competencyList");
+      compContainer.innerHTML = COMPETENCIES.map((c) => `
+        <div class="comp-item">
+          <div class="comp-header">
+            <span class="comp-title">${c.title}</span>
+            <span class="comp-cat">${c.cat}</span>
+          </div>
+          <div class="sliders">
+            <div>
+              <label for="cur_${c.id}">ระดับปัจจุบัน (1–5)</label>
+              <div class="range-row">
+                <input id="cur_${c.id}" type="range" min="1" max="5" step="1" value="${c.defaultCurrent}" oninput="updatePreviewBadges()" />
+                <strong id="cur_val_${c.id}">${c.defaultCurrent}</strong>
+              </div>
+            </div>
+            <div>
+              <label for="tgt_${c.id}">ระดับที่งานต้องการ (1–5)</label>
+              <div class="range-row">
+                <input id="tgt_${c.id}" type="range" min="1" max="5" step="1" value="${c.defaultTarget}" oninput="updatePreviewBadges()" />
+                <strong id="tgt_val_${c.id}">${c.defaultTarget}</strong>
+              </div>
+            </div>
+            <div>
+              <label>ช่องว่างสมรรถนะ (Gap)</label>
+              <div id="gap_badge_${c.id}" class="badge b-low">Gap: 0</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const probContainer = document.getElementById("problemList");
+      probContainer.innerHTML = PROBLEMS.map((p) => `
+        <div class="comp-item">
+          <div class="comp-header">
+            <span class="comp-title">${p.label}</span>
+          </div>
+          <div class="sliders">
+            <div>
+              <label for="freq_${p.id}">ความถี่ที่พบ (1 = น้อยมาก, 5 = บ่อยมาก)</label>
+              <div class="range-row">
+                <input id="freq_${p.id}" type="range" min="1" max="5" step="1" value="${p.freq}" oninput="updatePreviewBadges()" />
+                <strong id="freq_val_${p.id}">${p.freq}</strong>
+              </div>
+            </div>
+            <div>
+              <label for="imp_${p.id}">ระดับผลกระทบต่องาน (1 = น้อยมาก, 5 = รุนแรงมาก)</label>
+              <div class="range-row">
+                <input id="imp_${p.id}" type="range" min="1" max="5" step="1" value="${p.impact}" oninput="updatePreviewBadges()" />
+                <strong id="imp_val_${p.id}">${p.impact}</strong>
+              </div>
+            </div>
+            <div>
+              <label>คะแนนความเร่งด่วน</label>
+              <div id="prob_badge_${p.id}" class="badge b-med">คะแนน: 0/25</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      updatePreviewBadges();
+    }
+
+    function updatePreviewBadges() {
+      COMPETENCIES.forEach((c) => {
+        const cur = Number(document.getElementById(`cur_${c.id}`).value);
+        const tgt = Number(document.getElementById(`tgt_${c.id}`).value);
+        document.getElementById(`cur_val_${c.id}`).textContent = cur;
+        document.getElementById(`tgt_val_${c.id}`).textContent = tgt;
+
+        const rawGap = tgt - cur;
+        const badge = document.getElementById(`gap_badge_${c.id}`);
+        if (rawGap >= 2) {
+          badge.className = "badge b-high";
+          badge.textContent = `Gap: +${rawGap} (เร่งด่วน)`;
+        } else if (rawGap === 1) {
+          badge.className = "badge b-med";
+          badge.textContent = `Gap: +${rawGap} (ปานกลาง)`;
+        } else if (rawGap === 0) {
+          badge.className = "badge b-low";
+          badge.textContent = `Gap: 0 (ตรงเป้า)`;
+        } else {
+          badge.className = "badge b-low";
+          badge.textContent = `Gap: ${rawGap} (เกินเป้า)`;
+        }
+      });
+
+      PROBLEMS.forEach((p) => {
+        const f = Number(document.getElementById(`freq_${p.id}`).value);
+        const im = Number(document.getElementById(`imp_${p.id}`).value);
+        document.getElementById(`freq_val_${p.id}`).textContent = f;
+        document.getElementById(`imp_val_${p.id}`).textContent = im;
+
+        const score = f * im;
+        const badge = document.getElementById(`prob_badge_${p.id}`);
+        if (score >= 15) {
+          badge.className = "badge b-high";
+          badge.textContent = `คะแนน: ${score}/25 (สูง)`;
+        } else if (score >= 8) {
+          badge.className = "badge b-med";
+          badge.textContent = `คะแนน: ${score}/25 (กลาง)`;
+        } else {
+          badge.className = "badge b-low";
+          badge.textContent = `คะแนน: ${score}/25 (ต่ำ)`;
+        }
+      });
+    }
+
+    function collectSurveyData() {
+      const empName = document.getElementById("empName").value.trim() || "ผู้ตอบแบบสำรวจไม่ระบุชื่อ";
+      const empRole = document.getElementById("empRole").value;
+      const learningStyle = document.getElementById("learningStyle").value;
+      const problemNotes = document.getElementById("problemNotes").value.trim();
+
+      const competencies = COMPETENCIES.map((c) => {
+        const current = Number(document.getElementById(`cur_${c.id}`).value);
+        const target = Number(document.getElementById(`tgt_${c.id}`).value);
+        const gap = Math.max(0, target - current);
+        return { ...c, current, target, gap };
+      });
+
+      const problems = PROBLEMS.map((p) => {
+        const freq = Number(document.getElementById(`freq_${p.id}`).value);
+        const impact = Number(document.getElementById(`imp_${p.id}`).value);
+        const severity = freq * impact;
+        return { ...p, freq, impact, severity };
+      });
+
+      return {
+        updatedAt: new Date().toISOString(),
+        empName,
+        empRole,
+        learningStyle,
+        problemNotes,
+        competencies,
+        problems
+      };
+    }
+
+    function renderDashboard(data) {
+      const sortedComp = [...data.competencies].sort((a, b) => b.gap - a.gap || a.current - b.current);
+      const sortedProb = [...data.problems].sort((a, b) => b.severity - a.severity);
+
+      const avgGap = data.competencies.reduce((acc, item) => acc + item.gap, 0) / data.competencies.length;
+      const criticalCount = data.competencies.filter((item) => item.gap >= 2 || item.current <= 2).length;
+      const avgProbPct = Math.round(
+        (data.problems.reduce((acc, p) => acc + p.severity, 0) / (data.problems.length * 25)) * 100
+      );
+
+      // Score courses by matching competency gap & problem severity
+      const tagWeights = { sop: 0, workflow: 0, problem: 0, comm: 0, digital: 0 };
+      data.competencies.forEach((c) => {
+        tagWeights[c.tag] = (tagWeights[c.tag] || 0) + c.gap * 2 + (5 - c.current) * 0.5;
+      });
+      data.problems.forEach((p) => {
+        tagWeights[p.tag] = (tagWeights[p.tag] || 0) + p.severity * 0.35;
+      });
+
+      const recommendedCourses = COURSE_CATALOG
+        .map((course) => ({
+          ...course,
+          score: Number((tagWeights[course.tag] || 0).toFixed(2)),
+          delivery: course.formatMap[data.learningStyle] || course.formatMap["hands-on"]
+        }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      document.getElementById("kpiGap").textContent = avgGap.toFixed(2);
+      document.getElementById("kpiCriticalCount").textContent = criticalCount;
+      document.getElementById("kpiProbScore").textContent = `${avgProbPct}%`;
+      document.getElementById("kpiCourseCount").textContent = recommendedCourses.length;
+
+      const styleTextMap = {
+        "hands-on": "เน้นปฏิบัติหน้างาน",
+        "micro": "เน้นบทเรียนสั้น",
+        "blended": "เน้นผสมผสาน"
+      };
+      document.getElementById("kpiProfileLabel").textContent =
+        `${data.empName} • ${styleTextMap[data.learningStyle] || ""}`;
+
+      document.getElementById("gapBars").innerHTML = sortedComp.map((c) => {
+        const pct = Math.min(100, Math.round((c.gap / 4) * 100));
+        return `
+          <div style="margin-bottom: 14px;">
+            <div style="display:flex; justify-content:space-between; gap:8px; font-size:0.9rem;">
+              <span><strong>${c.title}</strong></span>
+              <span>ปัจจุบัน ${c.current}/5 → เป้าหมาย ${c.target}/5 (<strong>Gap ${c.gap}</strong>)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("problemTableBody").innerHTML = sortedProb.map((p) => {
+        let badgeHtml = `<span class="badge b-low">ต่ำ</span>`;
+        if (p.severity >= 15) badgeHtml = `<span class="badge b-high">สูง (${p.severity})</span>`;
+        else if (p.severity >= 8) badgeHtml = `<span class="badge b-med">กลาง (${p.severity})</span>`;
+        return `
+          <tr>
+            <td>${p.label}</td>
+            <td>${p.freq}/5</td>
+            <td>${p.impact}/5</td>
+            <td>${badgeHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("notePreview").textContent = data.problemNotes
+        ? `บันทึกหน้างาน: "${data.problemNotes}"`
+        : "ไม่ได้ระบุบันทึกเพิ่มเติมหน้างาน";
+
+      document.getElementById("courseList").innerHTML = recommendedCourses.map((course, idx) => `
+        <div class="course-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>ลำดับที่ ${idx + 1}: ${course.title}</strong>
+            <span class="badge b-high">ความสอดคล้อง ${course.score}</span>
+          </div>
+          <p style="margin: 6px 0 0; font-size: 0.9rem; color: #e2e8f0;">${course.reason}</p>
+          <div class="course-meta">
+            <span>ระยะเวลา: <strong>${course.duration}</strong></span>
+            <span>•</span>
+            <span>รูปแบบที่แนะนำ: <strong>${course.delivery}</strong></span>
+          </div>
+        </div>
+      `).join("");
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.getElementById("view-survey").classList.toggle("active", tabName === "survey");
+      document.getElementById("view-dashboard").classList.toggle("active", tabName === "dashboard");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tab === "dashboard") {
+          renderDashboard(collectSurveyData());
+        }
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    document.getElementById("btnAnalyze").addEventListener("click", () => {
+      renderDashboard(collectSurveyData());
+      switchTab("dashboard");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btnBackSurvey").addEventListener("click", () => {
+      switchTab("survey");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btnSample").addEventListener("click", () => {
+      document.getElementById("empName").value = "ทีมปฏิบัติการหน้างาน";
+      document.getElementById("empRole").value = "frontline";
+      document.getElementById("learningStyle").value = "hands-on";
+      document.getElementById("cur_sop_exec").value = 3;
+      document.getElementById("tgt_sop_exec").value = 5;
+      document.getElementById("cur_stock_flow").value = 2;
+      document.getElementById("tgt_stock_flow").value = 5;
+      document.getElementById("cur_problem_solve").value = 2;
+      document.getElementById("tgt_problem_solve").value = 4;
+      document.getElementById("cur_comm_handoff").value = 3;
+      document.getElementById("tgt_comm_handoff").value = 4;
+      document.getElementById("cur_digital_tools").value = 3;
+      document.getElementById("tgt_digital_tools").value = 4;
+
+      document.getElementById("freq_p_delay").value = 4;
+      document.getElementById("imp_p_delay").value = 5;
+      document.getElementById("freq_p_error").value = 3;
+      document.getElementById("imp_p_error").value = 4;
+      document.getElementById("problemNotes").value = "ช่วงเวลาเร่งด่วนควรเตรียมวัตถุดิบและจุดรับส่งล่วงหน้าให้พร้อม";
+      updatePreviewBadges();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("empName").value = "";
+      document.getElementById("problemNotes").value = "";
+      renderSurveyForm();
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const data = collectSurveyData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `tna-report-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderSurveyForm();
+  </script>
+</body>
+</html>
