@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TNA Studio — ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม</title>
+  <title>TNA Studio — ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม (50 คน)</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -114,6 +114,15 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     label.field {
@@ -232,6 +241,12 @@
       color: #fff;
     }
 
+    .btn.secondary {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.4);
+      color: #a5f3fc;
+    }
+
     .btn.danger {
       background: rgba(239, 68, 68, 0.14);
       border-color: rgba(239, 68, 68, 0.35);
@@ -317,6 +332,7 @@
       text-align: left;
       padding: 10px 8px;
       border-bottom: 1px solid var(--line);
+      vertical-align: top;
     }
 
     th {
@@ -336,7 +352,7 @@
     <header class="app-header">
       <div class="brand">
         <h1>TNA Studio — ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม</h1>
-        <p>ประเมินช่องว่างสมรรถนะ (Competency Gap) วิเคราะห์ปัญหาหน้างาน และแนะนำหลักสูตรเฉพาะบุคคลแบบเรียลไทม์</p>
+        <p>ประเมินช่องว่างสมรรถนะ (Competency Gap) วิเคราะห์ปัญหาหน้างาน และแนะนำหลักสูตรแบบเรียลไทม์ (รองรับชุดข้อมูล 50 คน)</p>
       </div>
       <nav class="tabs" aria-label="มุมมองหลัก">
         <button type="button" class="tab-btn active" data-tab="survey">1. แบบสำรวจ TNA</button>
@@ -346,8 +362,15 @@
 
     <section id="view-survey" class="view active">
       <div class="card">
-        <h2 class="card-title">ข้อมูลผู้ตอบแบบสำรวจและบริบทการทำงาน</h2>
-        <p class="card-sub">ระบุข้อมูลพื้นฐานเพื่อให้ระบบปรับคำแนะนำหลักสูตรและระดับความเร่งด่วนให้ตรงกับหน้างาน</p>
+        <div class="toolbar-row">
+          <div>
+            <h2 class="card-title">ข้อมูลผู้ตอบแบบสำรวจและบริบทการทำงาน</h2>
+            <p class="card-sub" style="margin-bottom: 0;">กรอกรายบุคคล หรือกด "โหลดข้อมูล 50 คนและเปิดแดชบอร์ด" เพื่อดูผลสำรวจครบ 50 คนทันที</p>
+          </div>
+          <div class="actions" style="margin-top: 0;">
+            <button type="button" class="btn secondary" id="btnLoad50Top">โหลดข้อมูล 50 คนและเปิดแดชบอร์ด</button>
+          </div>
+        </div>
         <div class="grid-3">
           <label class="field">
             ชื่อ - สกุล หรือรหัสพนักงาน
@@ -390,16 +413,32 @@
         </label>
 
         <div class="actions">
-          <button type="button" class="btn primary" id="btnAnalyze">วิเคราะห์ผลและเปิดแดชบอร์ดทันที</button>
+          <button type="button" class="btn primary" id="btnAnalyze">วิเคราะห์ผลฟอร์มนี้และเปิดแดชบอร์ด</button>
+          <button type="button" class="btn secondary" id="btnLoad50Bottom">โหลดข้อมูล 50 คนและเปิดแดชบอร์ด</button>
           <button type="button" class="btn danger" id="btnReset">ล้างค่าทั้งหมด (เป็น 0)</button>
         </div>
       </div>
     </section>
 
     <section id="view-dashboard" class="view">
+      <div class="card" style="padding: 14px 18px;">
+        <div class="toolbar-row" style="margin-bottom: 0;">
+          <label class="field" style="min-width: 280px; flex: 1; max-width: 460px;">
+            มุมมองข้อมูลบนแดชบอร์ด
+            <select id="datasetModeSelect">
+              <option value="dataset50">ภาพรวมชุดข้อมูลสำรวจ 50 คน (องค์กร)</option>
+              <option value="currentForm">ข้อมูลจากแบบสำรวจที่กรอก/แก้ไขในหน้า 1</option>
+            </select>
+          </label>
+          <div class="actions" style="margin-top: 0;">
+            <button type="button" class="btn secondary" id="btnExportCsv">ดาวน์โหลด CSV 50 คน</button>
+          </div>
+        </div>
+      </div>
+
       <div class="kpis">
         <div class="kpi">
-          <div class="label">ผู้ถูกประเมิน / บทบาท</div>
+          <div class="label">กลุ่มที่ประเมิน / บทบาท</div>
           <div class="num" id="kpiUser" style="font-size: 1.05rem;">—</div>
         </div>
         <div class="kpi">
@@ -423,8 +462,8 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">หลักสูตรฝึกอบรมที่แนะนำเฉพาะบุคคล (Personalized Recommendations)</h2>
-        <p class="card-sub">จับคู่จากสมรรถนะที่มีช่องว่างสูง ปัญหาหน้างาน และรูปแบบการเรียนรู้ที่เลือก</p>
+        <h2 class="card-title">หลักสูตรฝึกอบรมที่แนะนำ (Personalized &amp; Organizational Recommendations)</h2>
+        <p class="card-sub">จับคู่จากสมรรถนะที่มีช่องว่างสูง ปัญหาหน้างาน และรูปแบบการเรียนรู้ที่สอดคล้อง</p>
         <div id="courseRecommendations"></div>
       </div>
 
@@ -448,6 +487,28 @@
         <div class="actions">
           <button type="button" class="btn" id="btnBackToSurvey">&larr; กลับไปแก้ไขแบบสำรวจ</button>
           <button type="button" class="btn danger" id="btnResetDash">ล้างค่าทั้งหมด (เป็น 0)</button>
+        </div>
+      </div>
+
+      <div class="card" id="respondentsCard">
+        <h2 class="card-title">ข้อมูลดิบผู้ตอบแบบสำรวจทั้ง 50 คน (Raw Survey Records)</h2>
+        <p class="card-sub">คลิก "โหลดเข้าฟอร์ม" ที่แถวใดก็ได้เพื่อนำข้อมูลของคนนั้นไปปรับค่าในแท็บแบบสำรวจ</p>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ชื่อ/รหัส</th>
+                <th>ตำแหน่ง</th>
+                <th>รูปแบบการเรียนรู้</th>
+                <th>Avg Gap</th>
+                <th>ปัญหาสูงสุด</th>
+                <th>บันทึกหน้างาน</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="respondentsTableBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -534,309 +595,31 @@
       { id: "p4", label: "แก้ไขปัญหาเฉพาะหน้าล่าช้าหรือไม่เป็นไปตามมาตรฐาน", freq: 0, impact: 0 }
     ];
 
-    const STORAGE_KEY = "tna_studio_state_zero_v1";
+    const ROLES = {
+      OP: "ปฏิบัติการหน้าร้าน / บริการ / ซัพพลาย",
+      SUP: "หัวหน้ากะ / ผู้ดูแลหน้างาน",
+      HR: "เจ้าหน้าที่ฝ่ายบุคคล / ฝึกอบรม (HR/L&D)",
+      ADM: "เจ้าหน้าที่สำนักงาน / แอดมิน"
+    };
 
-    function getGapMeta(gap) {
-      if (gap >= 3) return { label: `Gap: +${gap} (เร่งด่วน)`, cls: "crit" };
-      if (gap === 2) return { label: `Gap: +${gap} (เร่งด่วน)`, cls: "high" };
-      if (gap === 1) return { label: `Gap: +${gap} (ปานกลาง)`, cls: "med" };
-      return { label: `Gap: ${gap} (ปกติ)`, cls: "low" };
-    }
+    const STYLES = {
+      OJT: "เน้นลงมือปฏิบัติหน้างาน (On-the-Job)",
+      WS: "เวิร์กชอปกลุ่มและกรณีศึกษา",
+      ONL: "คอร์สสั้นออนไลน์ / วิดีโอสรุป"
+    };
 
-    function getSeverityMeta(score) {
-      if (score >= 15) return { label: `คะแนน: ${score}/25 (สูงมาก)`, cls: "crit" };
-      if (score >= 9)  return { label: `คะแนน: ${score}/25 (กลาง)`, cls: "high" };
-      if (score >= 4)  return { label: `คะแนน: ${score}/25 (ต่ำ)`, cls: "med" };
-      return { label: `คะแนน: ${score}/25 (0 / ไม่พบ)`, cls: "low" };
-    }
-
-    function renderSurveyForm() {
-      const compContainer = document.getElementById("competencyList");
-      compContainer.innerHTML = COMPETENCIES.map((c) => `
-        <div class="item-box" data-comp-id="${c.id}">
-          <div class="item-header">
-            <span class="item-name">${c.name}</span>
-            <span class="badge" id="badge-${c.id}">Gap: 0 (ปกติ)</span>
-          </div>
-          <div class="sliders-2">
-            <label class="field">
-              ระดับปัจจุบัน (0–5)
-              <div class="slider-wrap">
-                <input type="range" min="0" max="5" step="1" value="${c.defaultCurrent}" id="curr-${c.id}" class="comp-input" />
-                <span class="val-pill" id="currVal-${c.id}">${c.defaultCurrent}</span>
-              </div>
-            </label>
-            <label class="field">
-              ระดับที่งานต้องการ (0–5)
-              <div class="slider-wrap">
-                <input type="range" min="0" max="5" step="1" value="${c.defaultTarget}" id="targ-${c.id}" class="comp-input" />
-                <span class="val-pill" id="targVal-${c.id}">${c.defaultTarget}</span>
-              </div>
-            </label>
-          </div>
-        </div>
-      `).join("");
-
-      const probContainer = document.getElementById("problemList");
-      probContainer.innerHTML = PROBLEMS.map((p) => `
-        <div class="item-box" data-prob-id="${p.id}">
-          <div class="item-header">
-            <span class="item-name">${p.label}</span>
-            <span class="badge low" id="pbadge-${p.id}">คะแนน: 0/25 (0 / ไม่พบ)</span>
-          </div>
-          <div class="sliders-2">
-            <label class="field">
-              ความถี่ที่พบ (0 = ไม่พบ, 5 = บ่อยมาก)
-              <div class="slider-wrap">
-                <input type="range" min="0" max="5" step="1" value="${p.freq}" id="freq-${p.id}" class="prob-input" />
-                <span class="val-pill" id="freqVal-${p.id}">${p.freq}</span>
-              </div>
-            </label>
-            <label class="field">
-              ระดับผลกระทบต่องาน (0 = ไม่มีผล, 5 = รุนแรงมาก)
-              <div class="slider-wrap">
-                <input type="range" min="0" max="5" step="1" value="${p.impact}" id="imp-${p.id}" class="prob-input" />
-                <span class="val-pill" id="impVal-${p.id}">${p.impact}</span>
-              </div>
-            </label>
-          </div>
-        </div>
-      `).join("");
-
-      document.querySelectorAll(".comp-input, .prob-input").forEach((el) => {
-        el.addEventListener("input", () => {
-          syncFormLabels();
-          saveState();
-        });
-      });
-
-      ["empName", "empRole", "learnStyle", "problemNotes"].forEach((id) => {
-        document.getElementById(id).addEventListener("input", saveState);
-      });
-
-      syncFormLabels();
-    }
-
-    function syncFormLabels() {
-      COMPETENCIES.forEach((c) => {
-        const curr = Number(document.getElementById(`curr-${c.id}`).value);
-        const targ = Number(document.getElementById(`targ-${c.id}`).value);
-        document.getElementById(`currVal-${c.id}`).textContent = curr;
-        document.getElementById(`targVal-${c.id}`).textContent = targ;
-        const gap = targ - curr;
-        const meta = getGapMeta(gap);
-        const badge = document.getElementById(`badge-${c.id}`);
-        badge.textContent = meta.label;
-        badge.className = `badge ${meta.cls}`;
-      });
-
-      PROBLEMS.forEach((p) => {
-        const freq = Number(document.getElementById(`freq-${p.id}`).value);
-        const imp = Number(document.getElementById(`imp-${p.id}`).value);
-        document.getElementById(`freqVal-${p.id}`).textContent = freq;
-        document.getElementById(`impVal-${p.id}`).textContent = imp;
-        const score = freq * imp;
-        const meta = getSeverityMeta(score);
-        const badge = document.getElementById(`pbadge-${p.id}`);
-        badge.textContent = meta.label;
-        badge.className = `badge ${meta.cls}`;
-      });
-    }
-
-    function collectSurveyData() {
-      const competencies = COMPETENCIES.map((c) => {
-        const current = Number(document.getElementById(`curr-${c.id}`).value);
-        const target = Number(document.getElementById(`targ-${c.id}`).value);
-        return {
-          ...c,
-          current,
-          target,
-          gap: target - current
-        };
-      });
-
-      const problems = PROBLEMS.map((p) => {
-        const freq = Number(document.getElementById(`freq-${p.id}`).value);
-        const impact = Number(document.getElementById(`imp-${p.id}`).value);
-        return {
-          ...p,
-          freq,
-          impact,
-          score: freq * impact
-        };
-      });
-
-      return {
-        empName: document.getElementById("empName").value.trim(),
-        empRole: document.getElementById("empRole").value,
-        learnStyle: document.getElementById("learnStyle").value,
-        problemNotes: document.getElementById("problemNotes").value.trim(),
-        competencies,
-        problems
-      };
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(collectSurveyData()));
-      } catch (e) {}
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        if (data.empName !== undefined) document.getElementById("empName").value = data.empName;
-        if (data.empRole) document.getElementById("empRole").value = data.empRole;
-        if (data.learnStyle) document.getElementById("learnStyle").value = data.learnStyle;
-        if (data.problemNotes !== undefined) document.getElementById("problemNotes").value = data.problemNotes;
-
-        (data.competencies || []).forEach((c) => {
-          const currEl = document.getElementById(`curr-${c.id}`);
-          const targEl = document.getElementById(`targ-${c.id}`);
-          if (currEl && c.current !== undefined) currEl.value = c.current;
-          if (targEl && c.target !== undefined) targEl.value = c.target;
-        });
-
-        (data.problems || []).forEach((p) => {
-          const freqEl = document.getElementById(`freq-${p.id}`);
-          const impEl = document.getElementById(`imp-${p.id}`);
-          if (freqEl && p.freq !== undefined) freqEl.value = p.freq;
-          if (impEl && p.impact !== undefined) impEl.value = p.impact;
-        });
-
-        syncFormLabels();
-      } catch (e) {}
-    }
-
-    function resetAllToZero() {
-      document.getElementById("empName").value = "";
-      document.getElementById("empRole").selectedIndex = 0;
-      document.getElementById("learnStyle").selectedIndex = 0;
-      document.getElementById("problemNotes").value = "";
-
-      COMPETENCIES.forEach((c) => {
-        document.getElementById(`curr-${c.id}`).value = 0;
-        document.getElementById(`targ-${c.id}`).value = 0;
-      });
-
-      PROBLEMS.forEach((p) => {
-        document.getElementById(`freq-${p.id}`).value = 0;
-        document.getElementById(`imp-${p.id}`).value = 0;
-      });
-
-      syncFormLabels();
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {}
-      renderDashboard(collectSurveyData());
-    }
-
-    function renderDashboard(data) {
-      const displayName = data.empName || "ยังไม่ระบุชื่อ";
-      document.getElementById("kpiUser").textContent = `${displayName} • ${data.empRole}`;
-
-      const avgGap = data.competencies.reduce((sum, item) => sum + item.gap, 0) / data.competencies.length;
-      document.getElementById("kpiAvgGap").textContent = avgGap.toFixed(2);
-
-      const urgentItems = data.competencies.filter((item) => item.gap >= 2);
-      document.getElementById("kpiUrgentCount").textContent = `${urgentItems.length} รายการ`;
-
-      const maxProbScore = Math.max(...data.problems.map((p) => p.score), 0);
-      let priorityText = "0 / ยังไม่มีข้อมูล";
-      if (avgGap >= 2 || maxProbScore >= 15) priorityText = "สูงมาก (เร่งด่วน)";
-      else if (avgGap >= 1 || maxProbScore >= 6) priorityText = "ปานกลาง";
-      else if (avgGap > 0 || maxProbScore > 0) priorityText = "เริ่มต้น / ต่ำ";
-      document.getElementById("kpiPriorityLevel").textContent = priorityText;
-
-      const sortedComps = [...data.competencies].sort((a, b) => b.gap - a.gap);
-      document.getElementById("gapBreakdown").innerHTML = sortedComps.map((c) => {
-        const pct = Math.max(0, Math.min(100, (c.gap / 5) * 100));
-        const meta = getGapMeta(c.gap);
-        return `
-          <div class="item-box">
-            <div class="item-header">
-              <span class="item-name">${c.name} <span class="badge">${c.tag}</span></span>
-              <span class="badge ${meta.cls}">${meta.label} (ปัจจุบัน ${c.current} → เป้าหมาย ${c.target})</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill" style="width: ${pct}%;"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const courseContainer = document.getElementById("courseRecommendations");
-      const neededComps = sortedComps.filter((c) => c.gap > 0);
-      if (neededComps.length === 0) {
-        courseContainer.innerHTML = `<p class="empty-note">ยังไม่มีช่องว่างสมรรถนะที่มากกว่า 0 — สามารถปรับระดับปัจจุบันและระดับที่งานต้องการในแท็บแบบสำรวจเพื่อรับคำแนะนำหลักสูตร</p>`;
-      } else {
-        courseContainer.innerHTML = neededComps.map((c) => {
-          const course = c.courses[0];
-          const meta = getGapMeta(c.gap);
-          return `
-            <div class="course-card">
-              <div class="course-top">
-                <h3 class="course-title">${course.title}</h3>
-                <span class="badge ${meta.cls}">${meta.label}</span>
-              </div>
-              <p class="course-meta">
-                <strong>สมรรถนะที่เสริม:</strong> ${c.name} •
-                <strong>ระยะเวลา:</strong> ${course.duration} •
-                <strong>รูปแบบที่ถนัด:</strong> ${data.learnStyle}
-              </p>
-              <p class="course-meta">${course.focus}</p>
-            </div>
-          `;
-        }).join("");
-      }
-
-      document.getElementById("problemTableBody").innerHTML = data.problems.map((p) => {
-        const meta = getSeverityMeta(p.score);
-        return `
-          <tr>
-            <td>${p.label}</td>
-            <td>${p.freq}</td>
-            <td>${p.impact}</td>
-            <td><span class="badge ${meta.cls}">${meta.label}</span></td>
-          </tr>
-        `;
-      }).join("");
-
-      document.getElementById("notePreview").textContent = data.problemNotes || "—";
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
-      });
-      document.getElementById("view-survey").classList.toggle("active", tabName === "survey");
-      document.getElementById("view-dashboard").classList.toggle("active", tabName === "dashboard");
-      if (tabName === "dashboard") {
-        renderDashboard(collectSurveyData());
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    document.getElementById("btnAnalyze").addEventListener("click", () => {
-      saveState();
-      switchTab("dashboard");
-    });
-
-    document.getElementById("btnBackToSurvey").addEventListener("click", () => {
-      switchTab("survey");
-    });
-
-    document.getElementById("btnReset").addEventListener("click", resetAllToZero);
-    document.getElementById("btnResetDash").addEventListener("click", resetAllToZero);
-
-    renderSurveyForm();
-    loadState();
-  </script>
-</body>
-</html>
+    // ชุดข้อมูลสำรวจบุคลากรจำนวน 50 คน
+    // รูปแบบ c: [[curr, targ] x 5], p: [[freq, imp] x 4]
+    const SURVEY_50_RAW = [
+      { id: 1, name: "EMP-01 กิตติพงศ์", role: ROLES.OP, style: STYLES.OJT, c: [[3,5],[2,5],[2,4],[3,4],[2,4]], p: [[5,4],[3,3],[4,4],[3,4]], note: "ช่วงพีคของขาดสต็อกเร็ว เติมไม่ทัน" },
+      { id: 2, name: "EMP-02 ณัฐพล", role: ROLES.OP, style: STYLES.OJT, c: [[3,4],[2,5],[3,4],[2,4],[2,3]], p: [[4,4],[3,3],[4,3],[3,3]], note: "กะเช้าส่งยอดของคงเหลือไม่ครบ" },
+      { id: 3, name: "EMP-03 ศิริพร", role: ROLES.OP, style: STYLES.ONL, c: [[4,5],[3,5],[2,4],[3,5],[3,4]], p: [[4,5],[2,3],[3,4],[3,4]], note: "ลูกค้ารอนานช่วงเที่ยงและเย็น" },
+      { id: 4, name: "EMP-04 ธนากร", role: ROLES.OP, style: STYLES.OJT, c: [[2,4],[2,4],[2,5],[3,4],[2,4]], p: [[4,4],[4,4],[3,3],[4,4]], note: "พนักงานใหม่ยังไม่แม่นลำดับขั้นตอน" },
+      { id: 5, name: "EMP-05 กมลชนก", role: ROLES.OP, style: STYLES.WS, c: [[3,5],[3,5],[3,4],[2,5],[3,4]], p: [[4,4],[3,4],[5,4],[3,3]], note: "สื่อสารหน้างานกับหลังร้านคลาดเคลื่อน" },
+      { id: 6, name: "EMP-06 ธีรภัทร", role: ROLES.OP, style: STYLES.OJT, c: [[3,4],[1,4],[2,4],[3,4],[2,4]], p: [[5,4],[3,3],[3,4],[4,3]], note: "เช็กสต็อกวัตถุดิบไม่ทันรอบ" },
+      { id: 7, name: "EMP-07 ปิยะธิดา", role: ROLES.OP, style: STYLES.ONL, c: [[4,5],[3,4],[3,5],[3,5],[3,5]], p: [[3,4],[3,3],[4,4],[3,4]], note: "ระบบแจ้งเตือนของหมดล่าช้า" },
+      { id: 8, name: "EMP-08 วรวุฒิ", role: ROLES.OP, style: STYLES.OJT, c: [[2,5],[2,5],[2,4],[2,4],[2,3]], p: [[5,5],[4,4],[4,4],[4,4]], note: "กดดันมากช่วงออเดอร์เข้าพร้อมกัน" },
+      { id: 9, name: "EMP-09 สุภาพร", role: ROLES.OP, style: STYLES.OJT, c: [[3,5],[2,4],[3,4],[3,4],[2,4]], p: [[4,4],[3,4],[3,3],[3,3]], note: "ต้องสลับจุดทำงานบ่อยแต่ไม่คล่อง" },
+      { id: 10, name: "EMP-10 อภิสิทธิ์", role: ROLES.OP, style: STYLES.WS, c: [[3,4],[2,5],[2,5],[3,5],[3,4]], p: [[4,5],[3,3],[4,4],[4,4]], note: "เมื่อเครื่องขัดข้องแก้ไขหน้างานช้า" },
+      { id: 11, name: "EMP-11 ชนิกานต์", role: ROLES.OP, style: STYLES.OJT, c: [[4,5],[3,5],[3,4],[2,4],[3,4]], p: [[4,4],[2,3],[4,3],[3,3]], note: "ป้ายสถานะสินค้าไม่ตรงกับของจริง" },
+      { id: 12, name: "EMP-12 ภูมิพัฒน์", role: ROLES.OP, style: STYLES.OJT, c: [[2,4],[2,5],[2,4],[3,4],[2,4]],
