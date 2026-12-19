@@ -6,86 +6,107 @@
   <title>TNA Studio — ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม (50 คน)</title>
   <style>
     * { box-sizing: border-box; }
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f3efe6;
+      --text: #1f2937;
+      --muted: #5b6475;
+      --border: rgba(31, 41, 55, 0.12);
+      --primary: #2563eb;
+      --cyan: #0f766e;
+      --danger: #b91c1c;
+    }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
-      background: #0b1020;
-      color: #eef2ff;
-      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
       padding: 16px;
     }
-    .app { max-width: 1080px; margin: 0 auto; }
+    .app { max-width: 1120px; margin: 0 auto; }
     .card {
-      background: #121a30;
-      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-    h1 { margin: 0 0 6px; font-size: 1.2rem; }
+    h1 { margin: 0 0 6px; font-size: 1.25rem; }
     h2 { margin: 0 0 10px; font-size: 1.05rem; }
-    p { margin: 0 0 10px; color: #9aa7c7; font-size: 0.9rem; }
+    p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; justify-content: space-between; }
     .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    label { display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; color: #9aa7c7; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; color: var(--muted); }
     input[type="text"], select, textarea {
       width: 100%;
-      background: #18223d;
-      color: #eef2ff;
-      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.95rem;
       font-family: inherit;
     }
-    textarea { min-height: 80px; }
+    textarea { min-height: 82px; }
     .btn {
-      border: 1px solid rgba(255,255,255,0.15);
-      background: #18223d;
-      color: #fff;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
       padding: 10px 14px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
     }
-    .btn.primary { background: #4f8cff; border-color: #4f8cff; }
-    .btn.cyan { background: #0e7490; border-color: #22d3ee; }
-    .btn.danger { background: #7f1d1d; border-color: #ef4444; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.cyan { background: var(--cyan); border-color: var(--cyan); color: #fff; }
+    .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
     .kpi {
-      background: #18223d;
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
     }
-    .kpi .num { font-size: 1.45rem; font-weight: 800; margin-top: 4px; color: #fff; }
+    .kpi .num { font-size: 1.45rem; font-weight: 800; margin-top: 4px; color: var(--text); }
     .view { display: none; }
     .view.active { display: block; }
     .item {
-      background: #18223d;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 10px;
     }
     .bar-bg {
       height: 10px;
-      background: #0b1020;
+      background: #e5dfd3;
       border-radius: 999px;
       overflow: hidden;
       margin-top: 8px;
     }
-    .bar-fill { height: 100%; background: #4f8cff; width: 0%; }
+    .bar-fill { height: 100%; background: var(--primary); width: 0%; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
-    th { color: #9aa7c7; }
-    input[type="range"] { width: 100%; accent-color: #4f8cff; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); background: var(--surface-soft); }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b55;
+      border-radius: 10px;
+      padding: 12px;
+      color: #78350f;
+      font-size: 0.92rem;
+    }
   </style>
 </head>
 <body>
@@ -174,12 +195,30 @@
       </div>
 
       <div class="card">
+        <h2>ลำดับความเสี่ยงปัญหาหน้างาน &amp; บันทึก</h2>
+        <div id="probResult"></div>
+        <div id="notesResult" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
         <h2>หลักสูตรฝึกอบรมที่แนะนำ</h2>
         <div id="courseResult"></div>
       </div>
 
       <div class="card">
-        <h2>ข้อมูลบุคลากรทั้ง 50 คน</h2>
+        <div class="row">
+          <h2 style="margin:0;">ข้อมูลบุคลากรทั้ง 50 คน</h2>
+          <div class="btn-group" style="flex: 1; max-width: 520px;">
+            <input type="text" id="searchEmp" placeholder="ค้นหารหัส ชื่อ หรือหมายเหตุ..." />
+            <select id="filterRole" style="max-width: 220px;">
+              <option value="ALL">ทุกตำแหน่ง</option>
+              <option value="ปฏิบัติการ">ปฏิบัติการหน้าร้าน/ซัพพลาย</option>
+              <option value="หัวหน้ากะ">หัวหน้ากะ/ผู้ดูแลหน้างาน</option>
+              <option value="สำนักงาน">สำนักงาน/แอดมิน</option>
+              <option value="HR">HR / L&amp;D</option>
+            </select>
+          </div>
+        </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -255,32 +294,46 @@
       { id:44, name:"EMP-44 พิเชษฐ์", role:"สำนักงาน/แอดมิน", style:"เวิร์กชอปกลุ่ม", c:[[3,5],[3,4],[2,4],[2,4],[2,5]], note:"ขั้นตอนอนุมัติเอกสารซ้ำซ้อน" },
       { id:45, name:"EMP-45 ลัดดาวัลย์", role:"สำนักงาน/แอดมิน", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,3],[3,4],[3,4],[2,4]], note:"อยากเรียนรู้เครื่องมือดิจิทัลลดงานซ้ำ" },
       { id:46, name:"EMP-46 วรรณิศา", role:"HR / L&D", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,3],[3,5],[3,5],[2,5]], note:"ติดตามผลการอบรมหลังเรียนจบยาก" },
-      { id: 47, name:"EMP-47 ปรเมศวร์", role:"HR / L&D", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,4],[2,5],[3,5],[2,5]], note:"ออกแบบคอร์สสั้นให้ตรงหน้างานลำบาก" },
+      { id:47, name:"EMP-47 ปรเมศวร์", role:"HR / L&D", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,4],[2,5],[3,5],[2,5]], note:"ออกแบบคอร์สสั้นให้ตรงหน้างานลำบาก" },
       { id: 48, name:"EMP-48 ศศิธร", role:"HR / L&D", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,3],[3,4],[2,5],[2,5]], note:"ข้อมูลทักษะพนักงานไม่อัปเดตเรียลไทม์" },
       { id: 49, name:"EMP-49 ธีระศักดิ์", role:"HR / L&D", style:"เวิร์กชอปกลุ่ม", c:[[3,5],[3,4],[2,5],[3,5],[3,5]], note:"ปัญหาเดิมเกิดซ้ำเพราะขาดการโค้ชหน้างาน" },
       { id: 50, name:"EMP-50 อัญชลี", role:"HR / L&D", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,3],[3,5],[3,5],[2,5]], note:"ต้องการระบบวิเคราะห์ TNA อัตโนมัติ" }
     ];
 
+    let activeMode = "50";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function buildForms() {
       document.getElementById("compForm").innerHTML = COMPS.map((item) => `
         <div class="item">
-          <div><strong>${item.name}</strong></div>
+          <div><strong>${escapeHtml(item.name)}</strong></div>
           <div style="margin-top:8px;">ระดับปัจจุบัน (0–5): <strong id="currTxt_${item.id}">0</strong></div>
-          <input type="range" min="0" max="5" value="0" id="curr_${item.id}" oninput="updateLabels()" />
+          <input type="range" min="0" max="5" value="0" id="curr_${item.id}" />
           <div style="margin-top:8px;">ระดับที่งานต้องการ (0–5): <strong id="targTxt_${item.id}">0</strong></div>
-          <input type="range" min="0" max="5" value="0" id="targ_${item.id}" oninput="updateLabels()" />
+          <input type="range" min="0" max="5" value="0" id="targ_${item.id}" />
         </div>
       `).join("");
 
       document.getElementById("probForm").innerHTML = PROBS.map((item) => `
         <div class="item">
-          <div><strong>${item.name}</strong></div>
+          <div><strong>${escapeHtml(item.name)}</strong></div>
           <div style="margin-top:8px;">ความถี่ (0–5): <strong id="freqTxt_${item.id}">0</strong></div>
-          <input type="range" min="0" max="5" value="0" id="freq_${item.id}" oninput="updateLabels()" />
+          <input type="range" min="0" max="5" value="0" id="freq_${item.id}" />
           <div style="margin-top:8px;">ผลกระทบ (0–5): <strong id="impTxt_${item.id}">0</strong></div>
-          <input type="range" min="0" max="5" value="0" id="imp_${item.id}" oninput="updateLabels()" />
+          <input type="range" min="0" max="5" value="0" id="imp_${item.id}" />
         </div>
       `).join("");
+
+      document.querySelectorAll('#surveyView input[type="range"]').forEach((el) => {
+        el.addEventListener("input", updateLabels);
+      });
     }
 
     function updateLabels() {
@@ -302,7 +355,32 @@
       window.scrollTo(0, 0);
     }
 
+    function renderPeopleTable() {
+      const q = document.getElementById("searchEmp").value.trim().toLowerCase();
+      const roleFilter = document.getElementById("filterRole").value;
+      const rows = DATA_50.filter((r) => {
+        const matchRole = roleFilter === "ALL" || r.role.includes(roleFilter);
+        const matchText = !q || `${r.id} ${r.name} ${r.role} ${r.style} ${r.note}`.toLowerCase().includes(q);
+        return matchRole && matchText;
+      });
+
+      document.getElementById("peopleTable").innerHTML = rows.map((r) => {
+        const avg = (r.c.reduce((s, pair) => s + (pair[1] - pair[0]), 0) / r.c.length).toFixed(2);
+        return `
+          <tr>
+            <td>${r.id}</td>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.role)}</td>
+            <td>${escapeHtml(r.style)}</td>
+            <td>${avg}</td>
+            <td>${escapeHtml(r.note)}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="6">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</td></tr>`;
+    }
+
     function render50Dashboard() {
+      activeMode = "50";
       const n = DATA_50.length;
       const stats = COMPS.map((item, i) => {
         const currAvg = DATA_50.reduce((s, r) => s + r.c[i][0], 0) / n;
@@ -325,36 +403,34 @@
         const pct = Math.min(100, Math.max(0, (x.gap / 5) * 100));
         return `
           <div class="item">
-            <div><strong>${x.name}</strong> — Gap เฉลี่ย: <strong>+${x.gap.toFixed(2)}</strong> (เร่งด่วน ${x.urgentCount}/50 คน)</div>
+            <div><strong>${escapeHtml(x.name)}</strong> — Gap เฉลี่ย: <strong>+${x.gap.toFixed(2)}</strong> (เร่งด่วน ${x.urgentCount}/50 คน)</div>
             <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
           </div>
         `;
       }).join("");
 
+      document.getElementById("probResult").innerHTML = `
+        <p style="margin-bottom:8px;">คำสำคัญที่พบซ้ำจากบันทึกหน้างาน 50 คน: สต็อกขาดช่วงพีค, การส่งต่อข้อมูลระหว่างกะ, ความล่าช้าของระบบติดตามงาน</p>
+      `;
+      document.getElementById("notesResult").innerHTML = "";
+
       document.getElementById("courseResult").innerHTML = stats.map((x) => `
         <div class="item">
-          <div><strong>${x.course}</strong></div>
-          <p style="margin:4px 0 0;">รองรับสมรรถนะ: ${x.name} (Gap +${x.gap.toFixed(2)})</p>
+          <div><strong>${escapeHtml(x.course)}</strong></div>
+          <p style="margin:4px 0 0;">รองรับสมรรถนะ: ${escapeHtml(x.name)} (Gap +${x.gap.toFixed(2)})</p>
         </div>
       `).join("");
 
-      document.getElementById("peopleTable").innerHTML = DATA_50.map((r) => {
-        const avg = (r.c.reduce((s, pair) => s + (pair[1] - pair[0]), 0) / r.c.length).toFixed(2);
-        return `
-          <tr>
-            <td>${r.id}</td>
-            <td>${r.name}</td>
-            <td>${r.role}</td>
-            <td>${r.style}</td>
-            <td>${avg}</td>
-            <td>${r.note}</td>
-          </tr>
-        `;
-      }).join("");
+      renderPeopleTable();
     }
 
     function renderFormDashboard() {
+      activeMode = "form";
       const nameVal = document.getElementById("empName").value.trim() || "ผู้ตอบแบบสำรวจรายบุคคล";
+      const roleVal = document.getElementById("empRole").value;
+      const styleVal = document.getElementById("learnStyle").value;
+      const notesVal = document.getElementById("problemNotes").value.trim();
+
       const stats = COMPS.map((item) => {
         const curr = Number(document.getElementById("curr_" + item.id).value);
         const targ = Number(document.getElementById("targ_" + item.id).value);
@@ -362,10 +438,16 @@
         return { ...item, curr, targ, gap };
       }).sort((a, b) => b.gap - a.gap);
 
+      const probStats = PROBS.map((item) => {
+        const freq = Number(document.getElementById("freq_" + item.id).value);
+        const imp = Number(document.getElementById("imp_" + item.id).value);
+        return { ...item, freq, imp, score: freq * imp };
+      }).sort((a, b) => b.score - a.score);
+
       const overallGap = stats.reduce((s, x) => s + x.gap, 0) / stats.length;
       const urgentTotal = stats.filter((x) => x.gap >= 2).length;
 
-      document.getElementById("modeLabel").textContent = "กำลังแสดง: ผลจากแบบสำรวจ (" + nameVal + ")";
+      document.getElementById("modeLabel").textContent = `กำลังแสดง: ผลจากแบบสำรวจ (${nameVal} • ${roleVal} • ${styleVal})`;
       document.getElementById("kpiScope").textContent = nameVal;
       document.getElementById("kpiGap").textContent = overallGap.toFixed(2);
       document.getElementById("kpiUrgent").textContent = urgentTotal + " ด้าน";
@@ -375,18 +457,34 @@
         const pct = Math.min(100, Math.max(0, (x.gap / 5) * 100));
         return `
           <div class="item">
-            <div><strong>${x.name}</strong> — Gap: <strong>${x.gap}</strong> (ปัจจุบัน ${x.curr} → เป้าหมาย ${x.targ})</div>
+            <div><strong>${escapeHtml(x.name)}</strong> — Gap: <strong>${x.gap}</strong> (ปัจจุบัน ${x.curr} → เป้าหมาย ${x.targ})</div>
             <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
           </div>
         `;
       }).join("");
 
+      document.getElementById("probResult").innerHTML = probStats.map((p) => {
+        const pct = Math.min(100, Math.max(0, (p.score / 25) * 100));
+        return `
+          <div class="item">
+            <div><strong>${escapeHtml(p.name)}</strong> — คะแนนความเสี่ยง: <strong>${p.score}/25</strong> (ความถี่ ${p.freq} × ผลกระทบ ${p.imp})</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("notesResult").innerHTML = notesVal
+        ? `<div class="note-box"><strong>บันทึกจากหน้างาน:</strong> ${escapeHtml(notesVal)}</div>`
+        : "";
+
       document.getElementById("courseResult").innerHTML = stats.filter((x) => x.gap > 0).map((x) => `
         <div class="item">
-          <div><strong>${x.course}</strong></div>
-          <p style="margin:4px 0 0;">แนะนำสำหรับ: ${x.name} (Gap +${x.gap})</p>
+          <div><strong>${escapeHtml(x.course)}</strong></div>
+          <p style="margin:4px 0 0;">แนะนำสำหรับ: ${escapeHtml(x.name)} (Gap +${x.gap})</p>
         </div>
       `).join("") || "<p>ยังไม่มีช่องว่างสมรรถนะที่มากกว่า 0</p>";
+
+      renderPeopleTable();
     }
 
     function resetZero() {
@@ -418,18 +516,24 @@
       URL.revokeObjectURL(url);
     }
 
-    document.getElementById("tabSurveyBtn").onclick = function() { showView("survey"); };
-    document.getElementById("tabDashBtn").onclick = function() { render50Dashboard(); showView("dash"); };
-    document.getElementById("backSurveyBtn").onclick = function() { showView("survey"); };
-    document.getElementById("load50TopBtn").onclick = function() { render50Dashboard(); showView("dash"); };
-    document.getElementById("load50BottomBtn").onclick = function() { render50Dashboard(); showView("dash"); };
-    document.getElementById("show50Btn").onclick = function() { render50Dashboard(); };
-    document.getElementById("calcFormBtn").onclick = function() { renderFormDashboard(); showView("dash"); };
+    document.getElementById("tabSurveyBtn").onclick = () => showView("survey");
+    document.getElementById("tabDashBtn").onclick = () => {
+      if (activeMode === "50") render50Dashboard();
+      showView("dash");
+    };
+    document.getElementById("backSurveyBtn").onclick = () => showView("survey");
+    document.getElementById("load50TopBtn").onclick = () => { render50Dashboard(); showView("dash"); };
+    document.getElementById("load50BottomBtn").onclick = () => { render50Dashboard(); showView("dash"); };
+    document.getElementById("show50Btn").onclick = () => render50Dashboard();
+    document.getElementById("calcFormBtn").onclick = () => { renderFormDashboard(); showView("dash"); };
     document.getElementById("downloadCsvBtn").onclick = exportCsv;
     document.getElementById("resetZeroBtn").onclick = resetZero;
+    document.getElementById("searchEmp").addEventListener("input", renderPeopleTable);
+    document.getElementById("filterRole").addEventListener("change", renderPeopleTable);
 
     buildForms();
     updateLabels();
+    render50Dashboard();
   </script>
 </body>
 </html>
