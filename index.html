@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -51,7 +51,6 @@ th{background:#edf2f8}
 tbody tr:nth-child(even){background:#fafbfd}
 .tablewrap{overflow-x:auto;border:1px solid #e5e7eb;border-radius:10px}
 .badge{background:#dbeafe;color:#1d4ed8;padding:3px 8px;border-radius:12px}
-.note{background:#fffbeb;border:1px solid #f5d58b;padding:12px;border-radius:9px}
 .section{scroll-margin-top:15px}
 footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 @media(max-width:600px){
@@ -216,13 +215,9 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 <h2>10. สรุปผลและข้อเสนอแนะ</h2>
 <p>จากการวิเคราะห์ความต้องการจำเป็นในการฝึกอบรมของบุคลากร บริษัท เอ็มพลอย เซอร์วิส จำกัด สามารถนำผลการประเมินมาพิจารณาช่องว่างของสมรรถนะ เพื่อกำหนดหัวข้อการฝึกอบรมให้ตรงกับปัญหาและความต้องการของพนักงาน</p>
 <p>องค์กรควรให้ความสำคัญกับการพัฒนาทักษะที่มีช่องว่างสูงก่อน และติดตามผลหลังการฝึกอบรม เพื่อให้บุคลากรสามารถนำความรู้ไปประยุกต์ใช้ในการทำงานจริงได้</p>
-<div class="note">หมายเหตุ: รายชื่อและคะแนนพนักงาน 50 คนในระบบเป็นข้อมูลจำลองเพื่อสาธิตการทำงานของระบบ ไม่ใช่ผลสำรวจจริง</div>
 </section>
 
-<footer>
-TNA STUDIO | ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม<br>
-บริษัท เอ็มพลอย เซอร์วิส จำกัด (บริษัทจำลอง)
-</footer>
+<footer></footer>
 </div>
 
 <script>
@@ -282,7 +277,7 @@ const peopleData=names.map((n,i)=>{
 function buildQuestions(){
  document.getElementById("questions").innerHTML=comps.map((c,i)=>`
  <div class="comp">
- <b>${i+1}.${c[0]}</b>
+ <b>${i+1}. ${c[0]}</b>
  <div class="compgrid">
  <label>ความสำคัญต่องาน
  <input type="range" min="1" max="5" value="4" id="imp${i}">
@@ -385,4 +380,39 @@ function submitSurvey(){
  let urgent=values.filter(x=>x[1]-x[0]>=1.5).length;
 
  document.getElementById("message").innerHTML=
- `บันทึก
+ `บันทึกแบบสำรวจเรียบร้อยแล้ว<br>
+ ชื่อ: ${name}<br>
+ Gap เฉลี่ย: ${avg.toFixed(2)}<br>
+ จำนวนข้อเร่งด่วน: ${urgent} ข้อ`;
+
+ alert("บันทึกแบบสำรวจเรียบร้อยแล้ว");
+}
+
+function resetSurvey(){
+ document.getElementById("name").value="";
+ document.getElementById("topic").value="";
+ document.getElementById("problem").value="";
+ buildQuestions();
+ document.getElementById("message").textContent="";
+}
+
+function downloadCSV(){
+ let header=["ลำดับ","ชื่อ-นามสกุล","เพศ","แผนก","ตำแหน่ง","Avg Gap"];
+ let rows=peopleData.map(p=>{
+  let gap=p.scores.reduce((s,x)=>s+x[1]-x[0],0)/13;
+  return [p.id,p.name,p.gender,p.dept,p.role,gap.toFixed(2)];
+ });
+ let csv="\uFEFF"+[header,...rows].map(r=>r.map(v=>'"'+v+'"').join(",")).join("\n");
+ let blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;a.download="TNA_บุคลากร_50คน.csv";a.click();
+ URL.revokeObjectURL(url);
+}
+
+buildQuestions();
+calculate();
+renderPeople();
+</script>
+</body>
+</html>
