@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -47,9 +46,10 @@ input[type=range]{padding:0;accent-color:#2563eb}
 .bar{height:10px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin-top:8px}
 .fill{height:100%;background:#2563eb}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:750px}
-th,td{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left}
+th,td{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left;white-space:nowrap}
 th{background:#edf2f8}
-.tablewrap{overflow-x:auto}
+tbody tr:nth-child(even){background:#fafbfd}
+.tablewrap{overflow-x:auto;border:1px solid #e5e7eb;border-radius:10px}
 .badge{background:#dbeafe;color:#1d4ed8;padding:3px 8px;border-radius:12px}
 .note{background:#fffbeb;border:1px solid #f5d58b;padding:12px;border-radius:9px}
 .section{scroll-margin-top:15px}
@@ -203,7 +203,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 <div class="tablewrap">
 <table>
 <thead><tr><th>ลำดับ</th><th>ชื่อ-นามสกุล</th><th>เพศ</th><th>แผนก</th><th>ตำแหน่ง</th><th>Avg Gap</th></tr></thead>
-<tbody id="people"></tbody>
+<tbody id="peopleBody"></tbody>
 </table>
 </div>
 <div class="btns">
@@ -226,7 +226,6 @@ TNA STUDIO | ระบบวิเคราะห์ความต้องก�
 </div>
 
 <script>
-// สมรรถนะ 13 ข้อ
 const comps=[
 ["การสื่อสารและประสานงานระหว่างแผนก","Core"],
 ["การทำงานเป็นทีมและเปิดรับความคิดเห็น","Core"],
@@ -264,7 +263,6 @@ const surnames=[
 const depts=["ฝ่ายปฏิบัติการ","ฝ่ายบริหาร","ฝ่ายบัญชี","ฝ่ายขาย","ฝ่ายทรัพยากรบุคคล"];
 const roles=["พนักงานปฏิบัติการ","พนักงานปฏิบัติการ","หัวหน้างาน","ผู้จัดการ","เจ้าหน้าที่ HR"];
 
-// สร้างข้อมูลตัวอย่าง 50 คน
 const peopleData=names.map((n,i)=>{
  let scores=comps.map((c,j)=>{
    let importance=4+(i+j)%2;
@@ -281,11 +279,10 @@ const peopleData=names.map((n,i)=>{
  };
 });
 
-// สร้างแบบสอบถาม
 function buildQuestions(){
  document.getElementById("questions").innerHTML=comps.map((c,i)=>`
  <div class="comp">
- <b>${i+1}. ${c[0]}</b>
+ <b>${i+1}.${c[0]}</b>
  <div class="compgrid">
  <label>ความสำคัญต่องาน
  <input type="range" min="1" max="5" value="4" id="imp${i}">
@@ -365,11 +362,13 @@ function renderPeople(){
   (p.name.toLowerCase().includes(q)||String(p.id).includes(q)) &&
   (f==="ทั้งหมด"||p.gender===f)
  );
- document.getElementById("people").innerHTML=filtered.map(p=>{
+ const tbody=document.getElementById("peopleBody");
+ if(!tbody)return;
+ tbody.innerHTML=filtered.map(p=>{
   let gap=p.scores.reduce((s,x)=>s+x[1]-x[0],0)/13;
   return `<tr>
   <td>${p.id}</td><td>${p.name}</td><td>${p.gender}</td>
-  <td>${p.dept}</td><td>${p.role}</td><td>${gap.toFixed(2)}</td>
+  <td>${p.dept}</td><td>${p.role}</td><td><b>${gap.toFixed(2)}</b></td>
   </tr>`;
  }).join("");
 }
@@ -386,39 +385,4 @@ function submitSurvey(){
  let urgent=values.filter(x=>x[1]-x[0]>=1.5).length;
 
  document.getElementById("message").innerHTML=
- `บันทึกแบบสำรวจเรียบร้อยแล้ว<br>
- ชื่อ: ${name}<br>
- Gap เฉลี่ย: ${avg.toFixed(2)}<br>
- จำนวนข้อเร่งด่วน: ${urgent} ข้อ`;
-
- alert("บันทึกแบบสำรวจเรียบร้อยแล้ว");
-}
-
-function resetSurvey(){
- document.getElementById("name").value="";
- document.getElementById("topic").value="";
- document.getElementById("problem").value="";
- buildQuestions();
- document.getElementById("message").textContent="";
-}
-
-function downloadCSV(){
- let header=["ลำดับ","ชื่อ-นามสกุล","เพศ","แผนก","ตำแหน่ง","Avg Gap"];
- let rows=peopleData.map(p=>{
-  let gap=p.scores.reduce((s,x)=>s+x[1]-x[0],0)/13;
-  return [p.id,p.name,p.gender,p.dept,p.role,gap.toFixed(2)];
- });
- let csv="\uFEFF"+[header,...rows].map(r=>r.map(v=>'"'+v+'"').join(",")).join("\n");
- let blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
- let url=URL.createObjectURL(blob);
- let a=document.createElement("a");
- a.href=url;a.download="TNA_บุคลากร_50คน.csv";a.click();
- URL.revokeObjectURL(url);
-}
-
-buildQuestions();
-calculate();
-renderPeople();
-</script>
-</body>
-</html>
+ `บันทึก
