@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TNA Studio — ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม (50 คน)</title>
   <style>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     :root {
       --bg: #faf7f2;
       --surface: #ffffff;
@@ -36,9 +36,11 @@
     }
     h1 { margin: 0 0 6px; font-size: 1.25rem; }
     h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    h3 { margin: 14px 0 8px; font-size: 0.96rem; color: var(--cyan); }
     p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; justify-content: space-between; }
     .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     label { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; color: var(--muted); }
     input[type="text"], select, textarea {
@@ -51,7 +53,25 @@
       font-size: 0.95rem;
       font-family: inherit;
     }
-    textarea { min-height: 82px; }
+    textarea { min-height: 76px; }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .check-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      cursor: pointer;
+    }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -106,6 +126,7 @@
       padding: 12px;
       color: #78350f;
       font-size: 0.92rem;
+      margin-bottom: 8px;
     }
   </style>
 </head>
@@ -113,7 +134,7 @@
   <div class="app">
     <div class="card">
       <h1>TNA Studio — ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม</h1>
-      <p>ประเมินช่องว่างสมรรถนะ วิเคราะห์ปัญหาหน้างาน และแนะนำหลักสูตร (รองรับชุดข้อมูล 50 คน)</p>
+      <p>แบบสำรวจ 13 สมรรถนะ (3 ด้าน) รูปแบบการเรียนรู้ และคำถามปลายเปิด • รองรับชุดข้อมูล 50 คน</p>
       <div class="btn-group">
         <button type="button" class="btn primary" id="tabSurveyBtn">1. แบบสำรวจ TNA</button>
         <button type="button" class="btn" id="tabDashBtn">2. แดชบอร์ด &amp; หลักสูตรแนะนำ</button>
@@ -124,48 +145,93 @@
       <div class="card">
         <div class="row">
           <div>
-            <h2 style="margin-bottom:2px;">ข้อมูลผู้ตอบแบบสำรวจและบริบทการทำงาน</h2>
-            <p style="margin-bottom:0;">กรอกรายบุคคล หรือกด "โหลดข้อมูล 50 คนและเปิดแดชบอร์ด" เพื่อดูผลสำรวจครบ 50 คนทันที</p>
+            <h2 style="margin-bottom:2px;">คำชี้แจงและข้อมูลทั่วไปของผู้ตอบแบบสำรวจ (ตอนที่ 1)</h2>
+            <p style="margin-bottom:0;">ไม่มีผลต่อการประเมินผลงานหรือขึ้นเงินเดือน ใช้เวลาประมาณ 5–10 นาที หรือกด "โหลดข้อมูล 50 คนและเปิดแดชบอร์ด"</p>
           </div>
           <button type="button" class="btn cyan" id="load50TopBtn">โหลดข้อมูล 50 คนและเปิดแดชบอร์ด</button>
         </div>
-        <div class="grid-3" style="margin-top:12px;">
+        <div class="grid-2" style="margin-top:12px;">
           <label>ชื่อ - สกุล หรือรหัสพนักงาน
-            <input type="text" id="empName" placeholder="เช่น กิตติพงศ์ / พนักงานปฏิบัติการ" />
+            <input type="text" id="empName" placeholder="เช่น EMP-51 กิตติพงศ์" />
           </label>
-          <label>ตำแหน่ง / สายงาน
-            <select id="empRole">
-              <option value="ปฏิบัติการหน้าร้าน / บริการ / ซัพพลาย">ปฏิบัติการหน้าร้าน / บริการ / ซัพพลาย</option>
-              <option value="หัวหน้ากะ / ผู้ดูแลหน้างาน">หัวหน้ากะ / ผู้ดูแลหน้างาน</option>
-              <option value="เจ้าหน้าที่ฝ่ายบุคคล / ฝึกอบรม (HR/L&amp;D)">เจ้าหน้าที่ฝ่ายบุคคล / ฝึกอบรม (HR/L&amp;D)</option>
-              <option value="เจ้าหน้าที่สำนักงาน / แอดมิน">เจ้าหน้าที่สำนักงาน / แอดมิน</option>
+          <label>หน่วยงาน / แผนกที่สังกัด
+            <select id="empDept">
+              <option value="ฝ่ายบริหาร / บุคคล (HR)">ฝ่ายบริหาร / บุคคล (HR)</option>
+              <option value="ฝ่ายบัญชี / การเงิน">ฝ่ายบัญชี / การเงิน</option>
+              <option value="ฝ่ายขาย / การตลาด">ฝ่ายขาย / การตลาด</option>
+              <option value="ฝ่ายปฏิบัติการ / บริการลูกค้า">ฝ่ายปฏิบัติการ / บริการลูกค้า</option>
+              <option value="ฝ่ายเทคโนโลยีสารสนเทศ (IT)">ฝ่ายเทคโนโลยีสารสนเทศ (IT)</option>
+              <option value="อื่นๆ">อื่นๆ</option>
             </select>
           </label>
-          <label>รูปแบบการเรียนรู้ที่ถนัด
-            <select id="learnStyle">
-              <option value="เน้นลงมือปฏิบัติหน้างาน (On-the-Job)">เน้นลงมือปฏิบัติหน้างาน (On-the-Job)</option>
-              <option value="เวิร์กชอปกลุ่มและกรณีศึกษา">เวิร์กชอปกลุ่มและกรณีศึกษา</option>
-              <option value="คอร์สสั้นออนไลน์ / วิดีโอสรุป">คอร์สสั้นออนไลน์ / วิดีโอสรุป</option>
+          <label>ระดับตำแหน่งงาน
+            <select id="empRole">
+              <option value="ปฏิบัติการหน้าร้าน / บริการ / ซัพพลาย">ปฏิบัติการหน้าร้าน / บริการ / ซัพพลาย</option>
+              <option value="หัวหน้างาน / ซูเปอร์ไวเซอร์">หัวหน้างาน / ซูเปอร์ไวเซอร์</option>
+              <option value="ผู้จัดการแผนก / ฝ่าย">ผู้จัดการแผนก / ฝ่าย</option>
+              <option value="ผู้บริหารระดับสูง">ผู้บริหารระดับสูง</option>
+            </select>
+          </label>
+          <label>อายุงานในองค์กรปัจจุบัน
+            <select id="empTenure">
+              <option value="น้อยกว่า 1 ปี">น้อยกว่า 1 ปี</option>
+              <option value="1 – 3 ปี">1 – 3 ปี</option>
+              <option value="3 – 5 ปี">3 – 5 ปี</option>
+              <option value="มากกว่า 5 ปี">มากกว่า 5 ปี</option>
             </select>
           </label>
         </div>
       </div>
 
       <div class="card">
-        <h2>ส่วนที่ 1: ประเมินช่องว่างสมรรถนะ (0–5)</h2>
+        <h2>ตอนที่ 2: การประเมินความสำคัญและระดับความสามารถปัจจุบัน (1–5)</h2>
+        <p>เทียบ 2 ด้านคู่กัน: ความสำคัญต่องาน (1 = น้อยที่สุด, 5 = มากที่สุด) และความสามารถปัจจุบัน (1 = ต้องพัฒนาเร่งด่วน, 5 = ดีมาก/เชี่ยวชาญ)</p>
         <div id="compForm"></div>
       </div>
 
       <div class="card">
-        <h2>ส่วนที่ 2: การวิเคราะห์ปัญหาหน้างาน (ความถี่ 0–5 × ผลกระทบ 0–5)</h2>
-        <div id="probForm"></div>
-        <label style="margin-top:10px;">บันทึกสถานการณ์จริง / ข้อเสนอแนะเพิ่มเติมจากหน้างาน
-          <textarea id="problemNotes" placeholder="เช่น ช่วงชั่วโมงเร่งด่วนของขาดสต็อกเร็ว หรือการส่งต่อข้อมูลระหว่างกะยังไม่ครบถ้วน..."></textarea>
+        <h2>ตอนที่ 3: รูปแบบการเรียนรู้ที่ต้องการ</h2>
+        <label>รูปแบบการฝึกอบรมที่เหมาะสม (เลือกได้มากกว่า 1 ข้อ)
+          <div class="check-grid" id="styleChecks">
+            <label class="check-item"><input type="checkbox" value="เวิร์กชอปแบบเจอตัว (In-house Workshop)" checked /> เวิร์กชอปแบบเจอตัว (In-house Workshop)</label>
+            <label class="check-item"><input type="checkbox" value="อบรมออนไลน์แบบสด (Live Online)" /> อบรมออนไลน์แบบสด (Live Online)</label>
+            <label class="check-item"><input type="checkbox" value="วิดีโอสั้น / E-Learning" /> วิดีโอสั้น / E-Learning</label>
+            <label class="check-item"><input type="checkbox" value="สอนงานหน้างาน (OJT)" /> สอนงานหน้างาน (OJT)</label>
+          </div>
         </label>
-        <div class="btn-group" style="margin-top:12px;">
+        <label style="margin-top:12px;">ระยะเวลาที่เหมาะสมต่อการจัดอบรม 1 ครั้ง
+          <select id="learnDuration">
+            <option value="1–2 ชั่วโมง (จบในครั้งเดียว)">1–2 ชั่วโมง (จบในครั้งเดียว)</option>
+            <option value="ครึ่งวัน (3–4 ชั่วโมง)">ครึ่งวัน (3–4 ชั่วโมง)</option>
+            <option value="เต็มวัน (6 ชั่วโมง)">เต็มวัน (6 ชั่วโมง)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>ตอนที่ 4: คำถามปลายเปิดและข้อเสนอแนะเพิ่มเติม</h2>
+        <label>1. ปัญหาหรืออุปสรรคที่เกิดซ้ำบ่อยที่สุดในช่วง 6 เดือนที่ผ่านมา และการอบรมที่ช่วยแก้ได้
+          <textarea id="qRecurringProblem" placeholder="เช่น ส่งต่องานข้ามกะตกหล่น หรือสรุปข้อมูลบนสเปรดชีตล่าช้า..."></textarea>
+        </label>
+        <div class="grid-3" style="margin-top:10px;">
+          <label>2.1 หัวข้อที่อยากเรียนรู้ อันดับ 1
+            <input type="text" id="qTop1" placeholder="เช่น การใช้ AI ช่วยทำงาน" />
+          </label>
+          <label>2.2 หัวข้อที่อยากเรียนรู้ อันดับ 2
+            <input type="text" id="qTop2" placeholder="เช่น Excel / Google Sheets ขั้นสูง" />
+          </label>
+          <label>2.3 หัวข้อที่อยากเรียนรู้ อันดับ 3
+            <input type="text" id="qTop3" placeholder="เช่น การรับมือข้อร้องเรียน" />
+          </label>
+        </div>
+        <label style="margin-top:10px;">3. ข้อเสนอแนะเพิ่มเติม (ช่วงเวลาที่สะดวก วิทยากร หรือสถานที่)
+          <textarea id="qSuggestion" placeholder="เช่น เน้นกรณีศึกษาหน้างานจริง และขอช่วงบ่ายวันธรรมดา..."></textarea>
+        </label>
+
+        <div class="btn-group" style="margin-top:14px;">
           <button type="button" class="btn primary" id="calcFormBtn">วิเคราะห์ผลฟอร์มนี้และเปิดแดชบอร์ด</button>
           <button type="button" class="btn cyan" id="load50BottomBtn">โหลดข้อมูล 50 คนและเปิดแดชบอร์ด</button>
-          <button type="button" class="btn danger" id="resetZeroBtn">ล้างค่าทั้งหมด (เป็น 0)</button>
+          <button type="button" class="btn danger" id="resetBtn">รีเซ็ตค่าเริ่มต้น (1–5)</button>
         </div>
       </div>
     </div>
@@ -185,19 +251,18 @@
       <div class="kpis">
         <div class="kpi"><div>กลุ่ม/ผู้ประเมิน</div><div class="num" id="kpiScope" style="font-size:1rem;">50 คน</div></div>
         <div class="kpi"><div>Avg Gap เฉลี่ย</div><div class="num" id="kpiGap">0.00</div></div>
-        <div class="kpi"><div>ด้านเร่งด่วน (Gap &ge; 2)</div><div class="num" id="kpiUrgent">0 ด้าน</div></div>
+        <div class="kpi"><div>ด้านเร่งด่วน (Gap &ge; 1.5)</div><div class="num" id="kpiUrgent">0 ด้าน</div></div>
         <div class="kpi"><div>ระดับความเร่งด่วน</div><div class="num" id="kpiLevel" style="font-size:1.1rem;">—</div></div>
       </div>
 
       <div class="card">
-        <h2>สรุปช่องว่างสมรรถนะรายด้าน</h2>
+        <h2>สรุปช่องว่างสมรรถนะรายข้อ (13 สมรรถนะ)</h2>
         <div id="gapResult"></div>
       </div>
 
       <div class="card">
-        <h2>ลำดับความเสี่ยงปัญหาหน้างาน &amp; บันทึก</h2>
-        <div id="probResult"></div>
-        <div id="notesResult" style="margin-top:10px;"></div>
+        <h2>สรุปรูปแบบการเรียนรู้ &amp; คำถามปลายเปิด</h2>
+        <div id="notesResult"></div>
       </div>
 
       <div class="card">
@@ -212,10 +277,10 @@
             <input type="text" id="searchEmp" placeholder="ค้นหารหัส ชื่อ หรือหมายเหตุ..." />
             <select id="filterRole" style="max-width: 220px;">
               <option value="ALL">ทุกตำแหน่ง</option>
-              <option value="ปฏิบัติการ">ปฏิบัติการหน้าร้าน/ซัพพลาย</option>
-              <option value="หัวหน้ากะ">หัวหน้ากะ/ผู้ดูแลหน้างาน</option>
-              <option value="สำนักงาน">สำนักงาน/แอดมิน</option>
-              <option value="HR">HR / L&amp;D</option>
+              <option value="ปฏิบัติการ">ปฏิบัติการ</option>
+              <option value="หัวหน้า">หัวหน้างาน</option>
+              <option value="ผู้จัดการ">ผู้จัดการ</option>
+              <option value="HR">HR</option>
             </select>
           </div>
         </div>
@@ -233,72 +298,47 @@
 
   <script>
     const COMPS = [
-      { id: "c1", name: "C1: การปฏิบัติตามมาตรฐานและขั้นตอน (SOP & Quality)", course: "Zero-Defect SOP & Quality Check ภาคปฏิบัติ (3 ชม.)" },
-      { id: "c2", name: "C2: การบริหารจัดการสต็อก การเติมของ และความต่อเนื่อง", course: "Smart Replenishment & Peak-Hour Flow (2.5 ชม.)" },
-      { id: "c3", name: "C3: การแก้ปัญหาเฉพาะหน้าและการตัดสินใจหน้างาน", course: "Rapid Root-Cause & Frontline Decision Making (3 ชม.)" },
-      { id: "c4", name: "C4: การสื่อสาร ประสานงาน และการส่งต่องานระหว่างกะ", course: "Clear Shift Handover & Cross-Team Sync (2 ชม.)" },
-      { id: "c5", name: "C5: การใช้เครื่องมือดิจิทัล ข้อมูล และระบบติดตามงาน", course: "Digital Tracking & Data-Informed Daily Work (2.5 ชม.)" }
+      { id: "c1", group: "ด้านที่ 1: สมรรถนะหลักขององค์กร (Core Competencies)", name: "1. การสื่อสารและประสานงานกับเพื่อนร่วมงานและข้ามแผนกอย่างชัดเจน", course: "Cross-Department Communication & Alignment (2 ชม.)" },
+      { id: "c2", group: "ด้านที่ 1: สมรรถนะหลักขององค์กร (Core Competencies)", name: "2. การทำงานเป็นทีมและการเปิดรับความคิดเห็นที่แตกต่าง", course: "Collaborative Teamwork & Feedback Culture (2 ชม.)" },
+      { id: "c3", group: "ด้านที่ 1: สมรรถนะหลักขององค์กร (Core Competencies)", name: "3. การวางแผน การจัดลำดับความสำคัญ และบริหารเวลาในการทำงาน", course: "Smart Time Blocking & Priority Management (2.5 ชม.)" },
+      { id: "c4", group: "ด้านที่ 1: สมรรถนะหลักขององค์กร (Core Competencies)", name: "4. การคิดวิเคราะห์และการแก้ไขปัญหาเฉพาะหน้าได้อย่างมีประสิทธิภาพ", course: "Structured Root-Cause & Frontline Problem Solving (3 ชม.)" },
+      { id: "c5", group: "ด้านที่ 1: สมรรถนะหลักขององค์กร (Core Competencies)", name: "5. จิตสำนึกด้านการบริการและการรับมือกับข้อร้องเรียนของลูกค้า", course: "Service Excellence & Complaint Recovery Lab (3 ชม.)" },
+      { id: "c6", group: "ด้านที่ 2: ทักษะดิจิทัลและเครื่องมือทำงาน (Digital & Functional Skills)", name: "6. การใช้โปรแกรมสำนักงาน (เช่น Excel / Google Sheets) เพื่อวิเคราะห์และสรุปข้อมูล", course: "Data Cleaning, Pivot & Dashboard Essentials (4 ชม.)" },
+      { id: "c7", group: "ด้านที่ 2: ทักษะดิจิทัลและเครื่องมือทำงาน (Digital & Functional Skills)", name: "7. การประยุกต์ใช้เครื่องมือ AI เพื่อช่วยเพิ่มประสิทธิภาพงาน", course: "Practical AI Productivity for Daily Operations (3 ชม.)" },
+      { id: "c8", group: "ด้านที่ 2: ทักษะดิจิทัลและเครื่องมือทำงาน (Digital & Functional Skills)", name: "8. การใช้งานระบบสารสนเทศ/ซอฟต์แวร์เฉพาะทางขององค์กรได้อย่างคล่องแคล่ว", course: "Core System Mastery & Workflow Clinic (2.5 ชม.)" },
+      { id: "c9", group: "ด้านที่ 2: ทักษะดิจิทัลและเครื่องมือทำงาน (Digital & Functional Skills)", name: "9. ความรู้และความเข้าใจด้านความปลอดภัยทางไซเบอร์และการคุ้มครองข้อมูล (PDPA)", course: "Cyber Hygiene & PDPA Compliance Workshop (2 ชม.)" },
+      { id: "c10", group: "ด้านที่ 2: ทักษะดิจิทัลและเครื่องมือทำงาน (Digital & Functional Skills)", name: "10. การนำเสนอข้อมูลและการสื่อสารประเด็นสำคัญในที่ประชุมอย่างมืออาชีพ", course: "Executive Storytelling & Deck Design (3 ชม.)" },
+      { id: "c11", group: "ด้านที่ 3: ทักษะเฉพาะทาง/การบริหารจัดการ (Managerial Skills)", name: "11. การสอนงาน การมอบหมายงาน และการให้ข้อเสนอแนะ (Feedback) แก่ลูกน้อง", course: "Coaching, Delegation & SBI Feedback (3.5 ชม.)" },
+      { id: "c12", group: "ด้านที่ 3: ทักษะเฉพาะทาง/การบริหารจัดการ (Managerial Skills)", name: "12. การติดตามและประเมินผลการปฏิบัติงานตามตัวชี้วัด (KPI) อย่างเป็นธรรม", course: "Objective KPI Tracking & Performance Review (3 ชม.)" },
+      { id: "c13", group: "ด้านที่ 3: ทักษะเฉพาะทาง/การบริหารจัดการ (Managerial Skills)", name: "13. การสร้างแรงจูงใจและการบริหารจัดการความขัดแย้งภายในทีม", course: "Team Motivation & Conflict Resolution (3 ชม.)" }
     ];
 
-    const PROBS = [
-      { id: "p1", name: "P1: คอขวดหรือความล่าช้าในช่วงเวลาเร่งด่วน" },
-      { id: "p2", name: "P2: ความผิดพลาดซ้ำจากความเข้าใจขั้นตอนไม่ตรงกัน" },
-      { id: "p3", name: "P3: ข้อมูลสำคัญตกหล่นระหว่างเปลี่ยนกะหรือส่งต่องาน" },
-      { id: "p4", name: "P4: แก้ไขปัญหาเฉพาะหน้าล่าช้าหรือไม่เป็นไปตามมาตรฐาน" }
+    const ROLES = ["ปฏิบัติการหน้าร้าน / บริการ / ซัพพลาย", "หัวหน้างาน / ซูเปอร์ไวเซอร์", "ผู้จัดการแผนก / ฝ่าย", "ฝ่ายบริหาร / บุคคล (HR)"];
+    const STYLES = ["เวิร์กชอปแบบเจอตัว", "วิดีโอสั้น / E-Learning", "สอนงานหน้างาน (OJT)", "อบรมออนไลน์แบบสด"];
+    const NOTES = [
+      "ส่งต่องานข้ามกะขาดรายละเอียด", "อยากได้เวิร์กชอป Excel/Sheets แบบลงมือทำ", "ต้องการแนวทางรับมือลูกค้าช่วงพีค",
+      "ยังใช้ AI สรุปรายงานไม่คล่อง", "ไฟล์รายงานแต่ละทีมคนละรูปแบบ", "อยากได้คู่มือสั้นๆ เปิดดูหน้างานได้"
     ];
 
-    const DATA_50 = [
-      { id:1, name:"EMP-01 กิตติพงศ์", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,5],[2,5],[2,4],[3,4],[2,4]], note:"ช่วงพีคของขาดสต็อกเร็ว เติมไม่ทัน" },
-      { id:2, name:"EMP-02 ณัฐพล", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,4],[2,5],[3,4],[2,4],[2,3]], note:"กะเช้าส่งยอดของคงเหลือไม่ครบ" },
-      { id:3, name:"EMP-03 ศิริพร", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,5],[2,4],[3,5],[3,4]], note:"ลูกค้ารอนานช่วงเที่ยงและเย็น" },
-      { id:4, name:"EMP-04 ธนากร", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[2,4],[2,4],[2,5],[3,4],[2,4]], note:"พนักงานใหม่ยังไม่แม่นลำดับขั้นตอน" },
-      { id:5, name:"EMP-05 กมลชนก", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"เวิร์กชอปกลุ่ม", c:[[3,5],[3,5],[3,4],[2,5],[3,4]], note:"สื่อสารหน้างานกับหลังร้านคลาดเคลื่อน" },
-      { id:6, name:"EMP-06 ธีรภัทร", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,4],[1,4],[2,4],[3,4],[2,4]], note:"เช็กสต็อกวัตถุดิบไม่ทันรอบ" },
-      { id:7, name:"EMP-07 ปิยะธิดา", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,4],[3,5],[3,5],[3,5]], note:"ระบบแจ้งเตือนของหมดล่าช้า" },
-      { id:8, name:"EMP-08 วรวุฒิ", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[2,5],[2,5],[2,4],[2,4],[2,3]], note:"กดดันมากช่วงออเดอร์เข้าพร้อมกัน" },
-      { id:9, name:"EMP-09 สุภาพร", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,5],[2,4],[3,4],[3,4],[2,4]], note:"ต้องสลับจุดทำงานบ่อยแต่ไม่คล่อง" },
-      { id:10, name:"EMP-10 อภิสิทธิ์", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"เวิร์กชอปกลุ่ม", c:[[3,4],[2,5],[2,5],[3,5],[3,4]], note:"เมื่อเครื่องขัดข้องแก้ไขหน้างานช้า" },
-      { id:11, name:"EMP-11 ชนิกานต์", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[4,5],[3,5],[3,4],[2,4],[3,4]], note:"ป้ายสถานะสินค้าไม่ตรงกับของจริง" },
-      { id:12, name:"EMP-12 ภูมิพัฒน์", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[2,4],[2,5],[2,4],[3,4],[2,4]], note:"เตรียมของล่วงหน้าไม่พอรับช่วงเย็น" },
-      { id:13, name:"EMP-13 มนัสนันท์", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"คอร์สสั้นออนไลน์", c:[[3,5],[3,4],[3,5],[3,4],[2,5]], note:"อยากได้คู่มือสั้นๆ ดูในมือถือได้" },
-      { id:14, name:"EMP-14 พงศกร", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,4],[2,4],[2,4],[2,5],[2,3]], note:"เปลี่ยนกะแล้วไม่รู้ว่าค้างงานอะไร" },
-      { id:15, name:"EMP-15 รัตนาภรณ์", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,5],[2,5],[3,4],[3,4],[3,4]], note:"ของขายดีหมดก่อนปิดรอบประจำ" },
-      { id:16, name:"EMP-16 จิรายุ", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,5],[2,5],[3,5],[2,4]], note:"ลูกค้าร้องเรียนเรื่องรอคิวนาน" },
-      { id:17, name:"EMP-17 นันทพร", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,4],[2,4],[3,4],[2,4],[2,4]], note:"ใช้ระบบนับสต็อกยังไม่คล่อง" },
-      { id:18, name:"EMP-18 สิทธิชัย", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[2,5],[2,5],[2,4],[3,4],[2,3]], note:"ลืมเช็กวันหมดอายุและรอบเวลาสินค้า" },
-      { id:19, name:"EMP-19 อรอนงค์", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"คอร์สสั้นออนไลน์", c:[[3,5],[3,4],[3,4],[3,5],[2,4]], note:"สื่อสารโปรโมชันใหม่ไม่ทั่วถึง" },
-      { id:20, name:"EMP-20 วัชรพล", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,4],[1,5],[2,4],[2,4],[2,4]], note:"จุดเติมของแคบและจัดลำดับไม่ทัน" },
-      { id:21, name:"EMP-21 ปวีณา", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[4,5],[3,5],[3,5],[3,4],[3,4]], note:"อยากให้มีพี่เลี้ยงประกบช่วงเริ่มงาน" },
-      { id:22, name:"EMP-22 กฤษณะ", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"เวิร์กชอปกลุ่ม", c:[[3,5],[2,4],[2,5],[2,5],[2,4]], note:"ทีมหน้ากับหลังสื่อสารสวนทางกัน" },
-      { id:23, name:"EMP-23 ธัญญารัตน์", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,4],[2,5],[3,4],[3,4],[2,4]], note:"เบิกของจากคลังย่อยล่าช้า" },
-      { id:24, name:"EMP-24 เอกชัย", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[2,4],[2,4],[2,4],[3,4],[1,4]], note:"บันทึกข้อมูลบนแท็บเล็ตช้า" },
-      { id:25, name:"EMP-25 พรทิพย์", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"คอร์สสั้นออนไลน์", c:[[3,5],[3,5],[3,4],[3,5],[3,4]], note:"มาตรฐานการจัดวางแต่ละกะไม่เหมือนกัน" },
-      { id:26, name:"EMP-26 ภาคิน", role:"ปฏิบัติการหน้าร้าน/ซัพพลาย", style:"On-the-Job", c:[[3,4],[2,5],[2,4],[2,4],[2,4]], note:"ช่วงศุกร์-อาทิตย์ของหมดเร็วมาก" },
-      { id:27, name:"EMP-27 สมชาย", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,5],[2,5],[2,5],[3,5]], note:"ตัดสินใจหน้างานคนเดียวช่วงคนขาด" },
-      { id:28, name:"EMP-28 วิไลวรรณ", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,5],[3,5],[2,5],[2,5]], note:"ดูแดชบอร์ดยอดขายเพื่อจัดคนไม่ทัน" },
-      { id:29, name:"EMP-29 อนุชา", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"On-the-Job", c:[[3,5],[2,5],[2,5],[3,5],[3,4]], note:"บริหารคิวและจุดคอขวดยังไม่นิ่ง" },
-      { id:30, name:"EMP-30 นฤมล", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,4],[2,5],[2,5],[2,4]], note:"สอนงานน้องใหม่ไม่ทันช่วงงานยุ่ง" },
-      { id:31, name:"EMP-31 ประเสริฐ", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"เวิร์กชอปกลุ่ม", c:[[3,5],[3,5],[2,5],[3,5],[3,5]], note:"รับมือข้อร้องเรียนลูกค้าหน้างานยาก" },
-      { id:32, name:"EMP-32 กาญจนา", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,5],[3,5],[2,5],[2,5]], note:"ขาดแบบฟอร์มส่งต่อกะที่เป็นมาตรฐาน" },
-      { id:33, name:"EMP-33 ชาญชัย", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"On-the-Job", c:[[4,5],[2,5],[2,5],[3,5],[3,4]], note:"กะปริมาณสั่งของวันหยุดพลาดบ่อย" },
-      { id:34, name:"EMP-34 ดวงพร", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"เวิร์กชอปกลุ่ม", c:[[3,5],[3,4],[2,5],[2,5],[2,5]], note:"สื่อสารเป้าหมายรายวันให้ทีมไม่ชัด" },
-      { id:35, name:"EMP-35 เกรียงไกร", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[2,5],[3,5],[3,5],[2,4]], note:"ระบบรายงานปัญหาช้ากว่าหน้างาน" },
-      { id:36, name:"EMP-36 ทัศนีย์", role:"หัวหน้ากะ/ผู้ดูแลหน้างาน", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,5],[2,5],[2,5],[2,5]], note:"ต้องการเครื่องมือติดตามงานแบบเรียลไทม์" },
-      { id:37, name:"EMP-37 พัชรี", role:"สำนักงาน/แอดมิน", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,4],[3,4],[3,5],[2,5]], note:"รวมข้อมูลสต็อกจากแต่ละสาขาล่าช้า" },
-      { id:38, name:"EMP-38 วีระพล", role:"สำนักงาน/แอดมิน", style:"คอร์สสั้นออนไลน์", c:[[3,4],[3,4],[3,4],[3,4],[2,5]], note:"ยังใช้คีย์ข้อมูลมือซ้ำซ้อนหลายไฟล์" },
-      { id:39, name:"EMP-39 สุนิสา", role:"สำนักงาน/แอดมิน", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,3],[3,4],[2,5],[2,5]], note:"ประสานงานเอกสารกับหน้างานตกหล่น" },
-      { id:40, name:"EMP-40 กิตติชัย", role:"สำนักงาน/แอดมิน", style:"คอร์สสั้นออนไลน์", c:[[3,5],[3,4],[2,4],[3,4],[1,5]], note:"ไม่คล่องสูตรสรุปข้อมูลและระบบติดตาม" },
-      { id:41, name:"EMP-41 จินตนา", role:"สำนักงาน/แอดมิน", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,3],[3,4],[2,5],[3,5]], note:"แจ้งอัปเดตเงื่อนไขงานช้า" },
-      { id:42, name:"EMP-42 ธนวัฒน์", role:"สำนักงาน/แอดมิน", style:"คอร์สสั้นออนไลน์", c:[[3,4],[3,4],[3,5],[3,4],[2,5]], note:"แก้ไขข้อมูลผิดพลาดย้อนหลังใช้เวลานาน" },
-      { id:43, name:"EMP-43 บุษบา", role:"สำนักงาน/แอดมิน", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,3],[3,4],[3,5],[2,5]], note:"ไฟล์รายงานแต่ละแผนกคนละรูปแบบ" },
-      { id:44, name:"EMP-44 พิเชษฐ์", role:"สำนักงาน/แอดมิน", style:"เวิร์กชอปกลุ่ม", c:[[3,5],[3,4],[2,4],[2,4],[2,5]], note:"ขั้นตอนอนุมัติเอกสารซ้ำซ้อน" },
-      { id:45, name:"EMP-45 ลัดดาวัลย์", role:"สำนักงาน/แอดมิน", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,3],[3,4],[3,4],[2,4]], note:"อยากเรียนรู้เครื่องมือดิจิทัลลดงานซ้ำ" },
-      { id:46, name:"EMP-46 วรรณิศา", role:"HR / L&D", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,3],[3,5],[3,5],[2,5]], note:"ติดตามผลการอบรมหลังเรียนจบยาก" },
-      { id:47, name:"EMP-47 ปรเมศวร์", role:"HR / L&D", style:"เวิร์กชอปกลุ่ม", c:[[4,5],[3,4],[2,5],[3,5],[2,5]], note:"ออกแบบคอร์สสั้นให้ตรงหน้างานลำบาก" },
-      { id: 48, name:"EMP-48 ศศิธร", role:"HR / L&D", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,3],[3,4],[2,5],[2,5]], note:"ข้อมูลทักษะพนักงานไม่อัปเดตเรียลไทม์" },
-      { id: 49, name:"EMP-49 ธีระศักดิ์", role:"HR / L&D", style:"เวิร์กชอปกลุ่ม", c:[[3,5],[3,4],[2,5],[3,5],[3,5]], note:"ปัญหาเดิมเกิดซ้ำเพราะขาดการโค้ชหน้างาน" },
-      { id: 50, name:"EMP-50 อัญชลี", role:"HR / L&D", style:"คอร์สสั้นออนไลน์", c:[[4,5],[3,3],[3,5],[3,5],[2,5]], note:"ต้องการระบบวิเคราะห์ TNA อัตโนมัติ" }
-    ];
+    // สร้างชุดข้อมูล 50 คนที่มีครบ 13 สมรรถนะ [ปัจจุบัน, ความสำคัญ/เป้าหมาย]
+    const DATA_50 = Array.from({ length: 50 }, (_, idx) => {
+      const id = idx + 1;
+      const role = ROLES[idx < 26 ? 0 : idx < 36 ? 1 : idx < 45 ? 2 : 3];
+      const style = STYLES[idx % STYLES.length];
+      const c = COMPS.map((_, cIdx) => {
+        const imp = 4 + ((idx + cIdx) % 2); // 4 หรือ 5
+        const baseCurr = cIdx >= 10 && role.includes("ปฏิบัติการ") ? 3 : 2 + ((idx * 3 + cIdx) % 3); // 2-4
+        return [Math.min(imp, baseCurr), imp];
+      });
+      return {
+        id,
+        name: `EMP-${String(id).padStart(2, "0")} บุคลากร ${id}`,
+        role,
+        style,
+        c,
+        note: NOTES[idx % NOTES.length]
+      };
+    });
 
     let activeMode = "50";
 
@@ -310,40 +350,38 @@
         .replace(/"/g, "&quot;");
     }
 
-    function buildForms() {
-      document.getElementById("compForm").innerHTML = COMPS.map((item) => `
-        <div class="item">
-          <div><strong>${escapeHtml(item.name)}</strong></div>
-          <div style="margin-top:8px;">ระดับปัจจุบัน (0–5): <strong id="currTxt_${item.id}">0</strong></div>
-          <input type="range" min="0" max="5" value="0" id="curr_${item.id}" />
-          <div style="margin-top:8px;">ระดับที่งานต้องการ (0–5): <strong id="targTxt_${item.id}">0</strong></div>
-          <input type="range" min="0" max="5" value="0" id="targ_${item.id}" />
-        </div>
-      `).join("");
+    function buildForm() {
+      let lastGroup = "";
+      document.getElementById("compForm").innerHTML = COMPS.map((item) => {
+        const groupHeader = item.group !== lastGroup ? `<h3>${escapeHtml(item.group)}</h3>` : "";
+        lastGroup = item.group;
+        return `
+          ${groupHeader}
+          <div class="item">
+            <div><strong>${escapeHtml(item.name)}</strong></div>
+            <div class="grid-2" style="margin-top:8px;">
+              <div>
+                <div>ระดับความสำคัญต่องาน (1–5): <strong id="impTxt_${item.id}">4</strong></div>
+                <input type="range" min="1" max="5" value="4" id="imp_${item.id}" />
+              </div>
+              <div>
+                <div>ระดับความสามารถปัจจุบัน (1–5): <strong id="currTxt_${item.id}">3</strong></div>
+                <input type="range" min="1" max="5" value="3" id="curr_${item.id}" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
 
-      document.getElementById("probForm").innerHTML = PROBS.map((item) => `
-        <div class="item">
-          <div><strong>${escapeHtml(item.name)}</strong></div>
-          <div style="margin-top:8px;">ความถี่ (0–5): <strong id="freqTxt_${item.id}">0</strong></div>
-          <input type="range" min="0" max="5" value="0" id="freq_${item.id}" />
-          <div style="margin-top:8px;">ผลกระทบ (0–5): <strong id="impTxt_${item.id}">0</strong></div>
-          <input type="range" min="0" max="5" value="0" id="imp_${item.id}" />
-        </div>
-      `).join("");
-
-      document.querySelectorAll('#surveyView input[type="range"]').forEach((el) => {
+      document.querySelectorAll('#compForm input[type="range"]').forEach((el) => {
         el.addEventListener("input", updateLabels);
       });
     }
 
     function updateLabels() {
       COMPS.forEach((item) => {
-        document.getElementById("currTxt_" + item.id).textContent = document.getElementById("curr_" + item.id).value;
-        document.getElementById("targTxt_" + item.id).textContent = document.getElementById("targ_" + item.id).value;
-      });
-      PROBS.forEach((item) => {
-        document.getElementById("freqTxt_" + item.id).textContent = document.getElementById("freq_" + item.id).value;
         document.getElementById("impTxt_" + item.id).textContent = document.getElementById("imp_" + item.id).value;
+        document.getElementById("currTxt_" + item.id).textContent = document.getElementById("curr_" + item.id).value;
       });
     }
 
@@ -384,40 +422,39 @@
       const n = DATA_50.length;
       const stats = COMPS.map((item, i) => {
         const currAvg = DATA_50.reduce((s, r) => s + r.c[i][0], 0) / n;
-        const targAvg = DATA_50.reduce((s, r) => s + r.c[i][1], 0) / n;
-        const gap = targAvg - currAvg;
-        const urgentCount = DATA_50.filter((r) => (r.c[i][1] - r.c[i][0]) >= 2).length;
-        return { ...item, currAvg, targAvg, gap, urgentCount };
+        const impAvg = DATA_50.reduce((s, r) => s + r.c[i][1], 0) / n;
+        const gap = impAvg - currAvg;
+        const urgentCount = DATA_50.filter((r) => (r.c[i][1] - r.c[i][0]) >= 1.5).length;
+        return { ...item, currAvg, impAvg, gap, urgentCount };
       }).sort((a, b) => b.gap - a.gap);
 
       const overallGap = stats.reduce((s, x) => s + x.gap, 0) / stats.length;
-      const urgentTotal = stats.filter((x) => x.gap >= 2).length;
+      const urgentTotal = stats.filter((x) => x.gap >= 1.5).length;
 
-      document.getElementById("modeLabel").textContent = "กำลังแสดง: ภาพรวมชุดข้อมูลสำรวจ 50 คน";
+      document.getElementById("modeLabel").textContent = "กำลังแสดง: ภาพรวมชุดข้อมูลสำรวจ 50 คน (13 สมรรถนะ)";
       document.getElementById("kpiScope").textContent = "50 คน";
       document.getElementById("kpiGap").textContent = overallGap.toFixed(2);
-      document.getElementById("kpiUrgent").textContent = urgentTotal + " ด้าน";
-      document.getElementById("kpiLevel").textContent = overallGap >= 1.8 ? "สูง / เร่งด่วน" : "ปานกลาง";
+      document.getElementById("kpiUrgent").textContent = urgentTotal + " ข้อ";
+      document.getElementById("kpiLevel").textContent = overallGap >= 1.5 ? "สูง / เร่งด่วน" : "ปานกลาง";
 
       document.getElementById("gapResult").innerHTML = stats.map((x) => {
-        const pct = Math.min(100, Math.max(0, (x.gap / 5) * 100));
+        const pct = Math.min(100, Math.max(0, (x.gap / 4) * 100));
         return `
           <div class="item">
-            <div><strong>${escapeHtml(x.name)}</strong> — Gap เฉลี่ย: <strong>+${x.gap.toFixed(2)}</strong> (เร่งด่วน ${x.urgentCount}/50 คน)</div>
+            <div><strong>${escapeHtml(x.name)}</strong> — Gap เฉลี่ย: <strong>+${x.gap.toFixed(2)}</strong> (ความสำคัญ ${x.impAvg.toFixed(2)} / ปัจจุบัน ${x.currAvg.toFixed(2)} • เร่งด่วน ${x.urgentCount}/50 คน)</div>
             <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("probResult").innerHTML = `
-        <p style="margin-bottom:8px;">คำสำคัญที่พบซ้ำจากบันทึกหน้างาน 50 คน: สต็อกขาดช่วงพีค, การส่งต่อข้อมูลระหว่างกะ, ความล่าช้าของระบบติดตามงาน</p>
+      document.getElementById("notesResult").innerHTML = `
+        <div class="note-box"><strong>ประเด็นที่พบซ้ำจาก 50 คน:</strong> ส่งต่องานข้ามกะ, เวิร์กชอป Excel/Sheets ภาคปฏิบัติ, การใช้ AI สรุปรายงาน และคู่มือสั้นๆ หน้างาน</div>
       `;
-      document.getElementById("notesResult").innerHTML = "";
 
-      document.getElementById("courseResult").innerHTML = stats.map((x) => `
+      document.getElementById("courseResult").innerHTML = stats.slice(0, 5).map((x) => `
         <div class="item">
           <div><strong>${escapeHtml(x.course)}</strong></div>
-          <p style="margin:4px 0 0;">รองรับสมรรถนะ: ${escapeHtml(x.name)} (Gap +${x.gap.toFixed(2)})</p>
+          <p style="margin:4px 0 0;">รองรับ: ${escapeHtml(x.name)} (Gap +${x.gap.toFixed(2)})</p>
         </div>
       `).join("");
 
@@ -427,76 +464,73 @@
     function renderFormDashboard() {
       activeMode = "form";
       const nameVal = document.getElementById("empName").value.trim() || "ผู้ตอบแบบสำรวจรายบุคคล";
+      const deptVal = document.getElementById("empDept").value;
       const roleVal = document.getElementById("empRole").value;
-      const styleVal = document.getElementById("learnStyle").value;
-      const notesVal = document.getElementById("problemNotes").value.trim();
+      const tenureVal = document.getElementById("empTenure").value;
+      const stylesVal = Array.from(document.querySelectorAll('#styleChecks input:checked')).map((el) => el.value);
+      const durationVal = document.getElementById("learnDuration").value;
+      const qProb = document.getElementById("qRecurringProblem").value.trim();
+      const topTopics = [
+        document.getElementById("qTop1").value.trim(),
+        document.getElementById("qTop2").value.trim(),
+        document.getElementById("qTop3").value.trim()
+      ].filter(Boolean);
+      const qSug = document.getElementById("qSuggestion").value.trim();
 
       const stats = COMPS.map((item) => {
+        const imp = Number(document.getElementById("imp_" + item.id).value);
         const curr = Number(document.getElementById("curr_" + item.id).value);
-        const targ = Number(document.getElementById("targ_" + item.id).value);
-        const gap = targ - curr;
-        return { ...item, curr, targ, gap };
+        const gap = imp - curr;
+        return { ...item, imp, curr, gap };
       }).sort((a, b) => b.gap - a.gap);
 
-      const probStats = PROBS.map((item) => {
-        const freq = Number(document.getElementById("freq_" + item.id).value);
-        const imp = Number(document.getElementById("imp_" + item.id).value);
-        return { ...item, freq, imp, score: freq * imp };
-      }).sort((a, b) => b.score - a.score);
-
       const overallGap = stats.reduce((s, x) => s + x.gap, 0) / stats.length;
-      const urgentTotal = stats.filter((x) => x.gap >= 2).length;
+      const urgentTotal = stats.filter((x) => x.gap >= 1.5).length;
 
-      document.getElementById("modeLabel").textContent = `กำลังแสดง: ผลจากแบบสำรวจ (${nameVal} • ${roleVal} • ${styleVal})`;
+      document.getElementById("modeLabel").textContent = `กำลังแสดง: ${nameVal} • ${deptVal} • ${roleVal} (${tenureVal})`;
       document.getElementById("kpiScope").textContent = nameVal;
       document.getElementById("kpiGap").textContent = overallGap.toFixed(2);
-      document.getElementById("kpiUrgent").textContent = urgentTotal + " ด้าน";
-      document.getElementById("kpiLevel").textContent = overallGap >= 2 ? "สูงมาก (เร่งด่วน)" : overallGap > 0 ? "ปานกลาง/ต่ำ" : "0 / ยังไม่มีช่องว่าง";
+      document.getElementById("kpiUrgent").textContent = urgentTotal + " ข้อ";
+      document.getElementById("kpiLevel").textContent = overallGap >= 1.5 ? "สูง / เร่งด่วน" : overallGap > 0 ? "ปานกลาง/ต่ำ" : "ไม่มีช่องว่าง";
 
       document.getElementById("gapResult").innerHTML = stats.map((x) => {
-        const pct = Math.min(100, Math.max(0, (x.gap / 5) * 100));
+        const pct = Math.min(100, Math.max(0, (x.gap / 4) * 100));
         return `
           <div class="item">
-            <div><strong>${escapeHtml(x.name)}</strong> — Gap: <strong>${x.gap}</strong> (ปัจจุบัน ${x.curr} → เป้าหมาย ${x.targ})</div>
+            <div><strong>${escapeHtml(x.name)}</strong> — Gap: <strong>${x.gap}</strong> (ความสำคัญ ${x.imp} → ปัจจุบัน ${x.curr})</div>
             <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("probResult").innerHTML = probStats.map((p) => {
-        const pct = Math.min(100, Math.max(0, (p.score / 25) * 100));
-        return `
-          <div class="item">
-            <div><strong>${escapeHtml(p.name)}</strong> — คะแนนความเสี่ยง: <strong>${p.score}/25</strong> (ความถี่ ${p.freq} × ผลกระทบ ${p.imp})</div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("notesResult").innerHTML = notesVal
-        ? `<div class="note-box"><strong>บันทึกจากหน้างาน:</strong> ${escapeHtml(notesVal)}</div>`
-        : "";
+      const boxes = [
+        `<div class="note-box"><strong>รูปแบบที่เลือก:</strong> ${escapeHtml(stylesVal.join(", ") || "-")} | <strong>ระยะเวลา:</strong> ${escapeHtml(durationVal)}</div>`,
+        qProb ? `<div class="note-box"><strong>ปัญหา 6 เดือนที่ผ่านมา:</strong> ${escapeHtml(qProb)}</div>` : "",
+        topTopics.length ? `<div class="note-box"><strong>หัวข้อที่อยากเรียน (1–3):</strong> ${escapeHtml(topTopics.join(" / "))}</div>` : "",
+        qSug ? `<div class="note-box"><strong>ข้อเสนอแนะเพิ่มเติม:</strong> ${escapeHtml(qSug)}</div>` : ""
+      ].join("");
+      document.getElementById("notesResult").innerHTML = boxes;
 
       document.getElementById("courseResult").innerHTML = stats.filter((x) => x.gap > 0).map((x) => `
         <div class="item">
           <div><strong>${escapeHtml(x.course)}</strong></div>
           <p style="margin:4px 0 0;">แนะนำสำหรับ: ${escapeHtml(x.name)} (Gap +${x.gap})</p>
         </div>
-      `).join("") || "<p>ยังไม่มีช่องว่างสมรรถนะที่มากกว่า 0</p>";
+      `).join("") || "<p>ไม่มีช่องว่างสมรรถนะที่มากกว่า 0</p>";
 
       renderPeopleTable();
     }
 
-    function resetZero() {
+    function resetForm() {
       document.getElementById("empName").value = "";
-      document.getElementById("problemNotes").value = "";
+      document.getElementById("qRecurringProblem").value = "";
+      document.getElementById("qTop1").value = "";
+      document.getElementById("qTop2").value = "";
+      document.getElementById("qTop3").value = "";
+      document.getElementById("qSuggestion").value = "";
       COMPS.forEach((item) => {
-        document.getElementById("curr_" + item.id).value = 0;
-        document.getElementById("targ_" + item.id).value = 0;
-      });
-      PROBS.forEach((item) => {
-        document.getElementById("freq_" + item.id).value = 0;
-        document.getElementById("imp_" + item.id).value = 0;
+        document.getElementById("imp_" + item.id).value = 4;
+        document.getElementById("curr_" + item.id).value = 3;
       });
       updateLabels();
     }
@@ -511,7 +545,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "TNA_Survey_50_Persons.csv";
+      a.download = "TNA_Survey_50_Persons_13_Comp.csv";
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -527,11 +561,11 @@
     document.getElementById("show50Btn").onclick = () => render50Dashboard();
     document.getElementById("calcFormBtn").onclick = () => { renderFormDashboard(); showView("dash"); };
     document.getElementById("downloadCsvBtn").onclick = exportCsv;
-    document.getElementById("resetZeroBtn").onclick = resetZero;
+    document.getElementById("resetBtn").onclick = resetForm;
     document.getElementById("searchEmp").addEventListener("input", renderPeopleTable);
     document.getElementById("filterRole").addEventListener("change", renderPeopleTable);
 
-    buildForms();
+    buildForm();
     updateLabels();
     render50Dashboard();
   </script>
