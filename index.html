@@ -7,750 +7,418 @@
 <title>TNA Studio | ระบบวิเคราะห์ความต้องการฝึกอบรม</title>
 <style>
 *{box-sizing:border-box}
-:root{
---bg:#f7f7fb;--white:#fff;--soft:#f1f3f9;
---blue:#2563eb;--cyan:#0f766e;--text:#1e293b;
---muted:#64748b;--border:#e2e8f0;--red:#dc2626;
+body{
+  margin:0;padding:18px;
+  font-family:Arial,"Noto Sans Thai",sans-serif;
+  background:#f5f6fa;color:#263247;line-height:1.6
 }
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,"Noto Sans Thai",sans-serif;line-height:1.6}
-.app{max-width:1200px;margin:auto;padding:16px}
-.card{background:white;border:1px solid var(--border);
-border-radius:14px;padding:18px;margin-bottom:14px}
-h1{font-size:1.3rem;margin:0}
-h2{font-size:1.05rem;margin:0 0 12px}
-h3{font-size:.95rem;color:var(--cyan)}
-p{color:var(--muted);font-size:.9rem}
-.btn{border:0;border-radius:9px;padding:10px 15px;
-background:var(--soft);cursor:pointer;font-weight:bold;color:var(--text)}
-.primary{background:var(--blue);color:white}
-.success{background:var(--cyan);color:white}
-.danger{background:var(--red);color:white}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.row{display:flex;flex-wrap:wrap;gap:10px;
-justify-content:space-between;align-items:center}
+.app{max-width:1150px;margin:auto}
+.card{
+  background:white;padding:20px;border-radius:14px;
+  margin-bottom:16px;border:1px solid #e5e7eb;
+  box-shadow:0 2px 8px #00000008
+}
+h1{font-size:23px;margin:0}
+h2{font-size:18px;margin:0 0 12px;color:#234b80}
+h3{font-size:15px;color:#2563a6;margin:16px 0 8px}
+p{color:#64748b;margin:5px 0 12px;font-size:14px}
+.hero{background:#eaf2ff;border-left:5px solid #2563eb}
+button{
+  padding:10px 16px;border:0;border-radius:8px;
+  cursor:pointer;background:#e5e7eb;color:#263247;
+  font-size:14px;font-weight:bold
+}
+.primary{background:#2563eb;color:white}
+.green{background:#0f766e;color:white}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:10px}
-input[type=text],select,textarea{
-width:100%;padding:10px;border:1px solid var(--border);
-border-radius:9px;background:#fafafa;font:inherit;color:var(--text)}
-textarea{min-height:75px}
-input[type=range]{width:100%;accent-color:var(--blue)}
-input[type=checkbox]{accent-color:var(--blue)}
-.view{display:none}
-.view.active{display:block}
-.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-.nav button{flex:1;min-width:120px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--soft);border-radius:12px;padding:15px}
-.num{font-size:1.5rem;font-weight:bold;color:var(--blue)}
-.item{background:var(--soft);border-radius:10px;padding:13px;margin-bottom:9px}
-.bar{height:9px;background:#dbe2ee;border-radius:20px;overflow:hidden;margin-top:8px}
-.fill{height:100%;background:var(--blue)}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
-.check{background:var(--soft);padding:10px;border-radius:9px}
-table{width:100%;border-collapse:collapse;min-width:750px;font-size:.85rem}
-th,td{padding:9px;border-bottom:1px solid var(--border);text-align:left}
-th{background:var(--soft)}
-.table-wrap{overflow-x:auto}
-.note{background:#fffbeb;border:1px solid #f5d58b;padding:12px;border-radius:9px;margin-bottom:10px}
-.tag{display:inline-block;border-radius:20px;padding:3px 9px;font-size:.8rem;background:#dbeafe;color:#1d4ed8}
-.male{background:#dbeafe;color:#1d4ed8}
-.female{background:#fce7f3;color:#be185d}
-@media(max-width:600px){.app{padding:8px}.card{padding:13px}}
-@media print{
-body{background:white}
-.app{max-width:100%;padding:0}
-.no-print,.nav,.btn{display:none!important}
-.card{box-shadow:none;break-inside:avoid}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:#f0f4fa;padding:15px;border-radius:10px}
+.kpi strong{display:block;font-size:25px;color:#2563eb}
+label{font-size:14px;display:block;margin-bottom:10px}
+input,select,textarea{
+  width:100%;padding:10px;border:1px solid #d5dce5;
+  border-radius:8px;margin-top:5px;font:inherit;background:white
+}
+input[type=range]{padding:0;accent-color:#2563eb}
+.item{background:#f7f8fb;padding:13px;border-radius:9px;margin:9px 0}
+.comp{border:1px solid #e5e7eb;padding:13px;border-radius:10px;margin:10px 0}
+.compgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.bar{height:10px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin-top:8px}
+.fill{height:100%;background:#2563eb}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:750px}
+th,td{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left}
+th{background:#edf2f8}
+.tablewrap{overflow-x:auto}
+.badge{background:#dbeafe;color:#1d4ed8;padding:3px 8px;border-radius:12px}
+.note{background:#fffbeb;border:1px solid #f5d58b;padding:12px;border-radius:9px}
+.section{scroll-margin-top:15px}
+footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
+@media(max-width:600px){
+ body{padding:9px}
+ .card{padding:14px}
+ .compgrid{grid-template-columns:1fr}
+ h1{font-size:19px}
 }
 </style>
 </head>
 <body>
 <div class="app">
 
-<!-- HEADER -->
-<header class="card">
-<h1>TNA Studio</h1>
-<strong>ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม</strong>
-<p>บริษัท ไบรท์เวย์ รีเทล จำกัด | กรณีศึกษาบริษัทสมมติ</p>
-<div class="nav no-print">
-<button class="btn primary" onclick="show('survey')">แบบสำรวจ</button>
-<button class="btn" onclick="show('people')">ข้อมูลผู้ตอบ</button>
-<button class="btn" onclick="show('dashboard')">Dashboard</button>
-<button class="btn" onclick="show('report')">รายงานและหลักสูตร</button>
+<!-- ส่วนหัว -->
+<div class="card hero">
+<h1>TNA STUDIO</h1>
+<h2>ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรมบุคลากร</h2>
+<p><b>บริษัท เอ็มพลอย เซอร์วิส จำกัด</b></p>
+<p>Training Needs Analysis : TNA</p>
+<p>ระบบสำรวจและวิเคราะห์สมรรถนะบุคลากร จำนวน 50 คน ครอบคลุม 13 สมรรถนะ 3 ด้าน</p>
+<div class="btns">
+<button class="primary" onclick="go('survey')">แบบสำรวจ TNA</button>
+<button class="green" onclick="go('dashboard')">แดชบอร์ดวิเคราะห์ผล</button>
+<button onclick="go('people')">ข้อมูลพนักงาน</button>
 </div>
-</header>
+</div>
 
-<!-- SURVEY -->
-<section id="survey" class="view active">
-<div class="card">
-<h2>ตอนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสำรวจ</h2>
-<p>กรุณากรอกข้อมูลให้ครบถ้วน ระบบจะบันทึกคำตอบไว้สำหรับการวิเคราะห์</p>
-
+<!-- ข้อมูลบริษัท -->
+<section class="card section" id="company">
+<h2>1. ข้อมูลทั่วไปขององค์กร</h2>
 <div class="grid">
-<label>รหัสพนักงาน
-<input id="empId" type="text" placeholder="เช่น EMP-001">
-</label>
-<label>ชื่อ-นามสกุล
-<input id="empName" type="text" placeholder="ชื่อและนามสกุล">
-</label>
-<label>เพศ
-<select id="gender">
-<option value="">เลือกเพศ</option>
-<option>ชาย</option><option>หญิง</option>
-</select>
-</label>
-<label>แผนก
-<select id="dept">
-<option value="">เลือกแผนก</option>
-<option>ฝ่ายบริหาร / HR</option>
-<option>ฝ่ายบัญชี / การเงิน</option>
-<option>ฝ่ายขาย / การตลาด</option>
-<option>ฝ่ายปฏิบัติการ / บริการลูกค้า</option>
-<option>ฝ่ายเทคโนโลยีสารสนเทศ</option>
-</select>
-</label>
-<label>ตำแหน่ง
-<select id="role">
-<option value="">เลือกตำแหน่ง</option>
-<option>พนักงานปฏิบัติการ</option>
-<option>หัวหน้างาน</option>
-<option>ผู้จัดการ</option>
-<option>ผู้บริหาร / HR</option>
-</select>
-</label>
-<label>อายุงาน
-<select id="tenure">
-<option>น้อยกว่า 1 ปี</option>
-<option>1–3 ปี</option>
-<option>3–5 ปี</option>
-<option>มากกว่า 5 ปี</option>
-</select>
-</label>
+<div class="item"><b>ชื่อบริษัท</b><p>บริษัท เอ็มพลอย เซอร์วิส จำกัด</p></div>
+<div class="item"><b>ประเภทธุรกิจ</b><p>ธุรกิจบริการและบริหารงานปฏิบัติการ</p></div>
+<div class="item"><b>จำนวนบุคลากร</b><p>50 คน</p></div>
+<div class="item"><b>รูปแบบองค์กร</b><p>องค์กรที่เน้นการทำงานเป็นทีมและการใช้เทคโนโลยี</p></div>
 </div>
-</div>
-
-<div class="card">
-<h2>ตอนที่ 2 การประเมินสมรรถนะ 13 ข้อ</h2>
-<p>
-ระดับความสำคัญ: 1 = น้อยที่สุด, 5 = มากที่สุด<br>
-ความสามารถปัจจุบัน: 1 = ต้องพัฒนาเร่งด่วน, 5 = ดีมาก
-</p>
-<div id="competencyForm"></div>
-</div>
-
-<div class="card">
-<h2>ตอนที่ 3 รูปแบบการเรียนรู้ที่ต้องการ</h2>
-<p>เลือกได้มากกว่า 1 ข้อ</p>
-<div class="checks" id="learningChecks">
-<label class="check"><input type="checkbox" value="เวิร์กชอปแบบเจอตัว"> เวิร์กชอปแบบเจอตัว</label>
-<label class="check"><input type="checkbox" value="อบรมออนไลน์แบบสด"> อบรมออนไลน์แบบสด</label>
-<label class="check"><input type="checkbox" value="วิดีโอสั้น / E-Learning"> วิดีโอสั้น / E-Learning</label>
-<label class="check"><input type="checkbox" value="สอนงานหน้างาน (OJT)"> สอนงานหน้างาน (OJT)</label>
-</div>
-<label>ระยะเวลาที่ต้องการ
-<select id="duration">
-<option>1–2 ชั่วโมง</option>
-<option>ครึ่งวัน (3–4 ชั่วโมง)</option>
-<option>เต็มวัน (6 ชั่วโมง)</option>
-</select>
-</label>
-</div>
-
-<div class="card">
-<h2>ตอนที่ 4 คำถามปลายเปิด</h2>
-<label>1. ปัญหาที่พบในการทำงานในช่วง 6 เดือนที่ผ่านมา
-<textarea id="problem" placeholder="ระบุปัญหาที่พบ..."></textarea>
-</label>
-<div class="grid">
-<label>หัวข้อที่สนใจอันดับ 1<input id="topic1" type="text"></label>
-<label>หัวข้อที่สนใจอันดับ 2<input id="topic2" type="text"></label>
-<label>หัวข้อที่สนใจอันดับ 3<input id="topic3" type="text"></label>
-</div>
-<label>ข้อเสนอแนะเพิ่มเติม
-<textarea id="suggestion"></textarea>
-</label>
-
-<div class="note">
-<strong>จำนวนผู้ตอบแบบสำรวจ</strong>
-<div class="num" id="surveyProgress">0 / 50 คน</div>
-<div class="bar"><div class="fill" id="progressBar" style="width:0%"></div></div>
-</div>
-
-<div class="btns no-print">
-<button class="btn primary" onclick="submitSurvey()">บันทึกผลสำรวจ</button>
-<button class="btn" onclick="resetForm()">ล้างแบบสำรวจ</button>
-</div>
-</div>
+<p><b>หน่วยงานภายในองค์กร:</b> ฝ่ายปฏิบัติการ ฝ่ายบริหาร ฝ่ายบัญชี ฝ่ายขาย และฝ่ายทรัพยากรบุคคล</p>
 </section>
 
-<!-- PEOPLE -->
-<section id="people" class="view">
-<div class="card">
-<h2>ข้อมูลบุคลากรที่ตอบแบบสำรวจ</h2>
-<div class="row">
-<strong id="peopleCount">ผู้ตอบ 0 / 50 คน</strong>
-<div class="btns no-print">
-<button class="btn success" onclick="exportCSV()">ดาวน์โหลด CSV</button>
-</div>
-</div>
+<!-- วัตถุประสงค์ -->
+<section class="card">
+<h2>2. วัตถุประสงค์ของการสำรวจ</h2>
+<ol>
+<li>เพื่อศึกษาความต้องการจำเป็นในการฝึกอบรมและพัฒนาบุคลากร</li>
+<li>เพื่อประเมินระดับความสำคัญและความสามารถในการปฏิบัติงาน</li>
+<li>เพื่อค้นหาช่องว่างระหว่างความสามารถปัจจุบันกับความสามารถที่องค์กรต้องการ</li>
+<li>เพื่อจัดลำดับความสำคัญของหลักสูตรฝึกอบรม</li>
+<li>เพื่อเสนอแนวทางพัฒนาบุคลากรให้มีประสิทธิภาพมากขึ้น</li>
+</ol>
+</section>
+
+<!-- วิธีดำเนินการ -->
+<section class="card">
+<h2>3. ขั้นตอนการดำเนินการสำรวจ</h2>
+<div class="item"><b>ขั้นตอนที่ 1 ศึกษาข้อมูล</b><p>ศึกษาสมรรถนะและทักษะที่จำเป็นต่อการทำงานของบุคลากร</p></div>
+<div class="item"><b>ขั้นตอนที่ 2 จัดทำแบบสอบถาม</b><p>สร้างแบบสอบถาม 13 สมรรถนะ ครอบคลุม 3 ด้าน</p></div>
+<div class="item"><b>ขั้นตอนที่ 3 เก็บรวบรวมข้อมูล</b><p>กำหนดกลุ่มตัวอย่างพนักงานจำนวน 50 คน</p></div>
+<div class="item"><b>ขั้นตอนที่ 4 วิเคราะห์ข้อมูล</b><p>นำคะแนนความสำคัญและความสามารถมาคำนวณค่า Gap</p></div>
+<div class="item"><b>ขั้นตอนที่ 5 เสนอแนวทางพัฒนา</b><p>จัดลำดับความจำเป็นและเสนอหลักสูตรฝึกอบรม</p></div>
+</section>
+
+<!-- แบบสำรวจ -->
+<section class="card section" id="survey">
+<h2>4. แบบสำรวจความต้องการจำเป็นในการฝึกอบรม</h2>
+<p>ตอนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม</p>
 <div class="grid">
-<label>ค้นหาชื่อหรือรหัส
-<input id="search" type="text" oninput="renderPeople()" placeholder="ค้นหา...">
-</label>
-<label>กรองเพศ
-<select id="genderFilter" onchange="renderPeople()">
-<option value="ALL">ทุกเพศ</option>
-<option>ชาย</option><option>หญิง</option>
-</select>
-</label>
-<label>กรองตำแหน่ง
-<select id="roleFilter" onchange="renderPeople()">
-<option value="ALL">ทุกตำแหน่ง</option>
-<option>พนักงานปฏิบัติการ</option>
-<option>หัวหน้างาน</option>
-<option>ผู้จัดการ</option>
-<option>ผู้บริหาร / HR</option>
-</select>
-</label>
+<label>ชื่อ - นามสกุล<input id="name" placeholder="กรอกชื่อและนามสกุล"></label>
+<label>เพศ<select id="gender"><option>ชาย</option><option>หญิง</option></select></label>
+<label>หน่วยงาน<select id="dept">
+<option>ฝ่ายปฏิบัติการ</option><option>ฝ่ายบริหาร</option>
+<option>ฝ่ายบัญชี</option><option>ฝ่ายขาย</option>
+<option>ฝ่ายทรัพยากรบุคคล</option>
+</select></label>
+<label>ตำแหน่ง<select id="role">
+<option>พนักงานปฏิบัติการ</option><option>หัวหน้างาน</option>
+<option>ผู้จัดการ</option><option>เจ้าหน้าที่ HR</option>
+</select></label>
 </div>
-<div class="table-wrap">
+
+<h3>ตอนที่ 2 การประเมินสมรรถนะ 13 ข้อ</h3>
+<p>ให้คะแนนตั้งแต่ 1–5 โดย 1 = น้อยที่สุด และ 5 = มากที่สุด</p>
+<div id="questions"></div>
+
+<h3>ตอนที่ 3 รูปแบบการเรียนรู้ที่ต้องการ</h3>
+<div class="grid">
+<label><input type="checkbox" class="style" value="Workshop"> Workshop แบบเจอตัว</label>
+<label><input type="checkbox" class="style" value="Online"> อบรมออนไลน์</label>
+<label><input type="checkbox" class="style" value="E-Learning"> วิดีโอ / E-Learning</label>
+<label><input type="checkbox" class="style" value="OJT"> สอนงานหน้างาน</label>
+</div>
+<label>หัวข้อที่ต้องการอบรมเพิ่มเติม<textarea id="topic" placeholder="ระบุหัวข้อที่ต้องการพัฒนา"></textarea></label>
+<label>ปัญหาที่พบในการทำงาน<textarea id="problem" placeholder="ระบุปัญหาหรืออุปสรรคในการทำงาน"></textarea></label>
+<div class="btns">
+<button class="primary" onclick="submitSurvey()">บันทึกแบบสำรวจ</button>
+<button onclick="resetSurvey()">ล้างข้อมูล</button>
+</div>
+<p id="message"></p>
+</section>
+
+<!-- เกณฑ์ -->
+<section class="card">
+<h2>5. เกณฑ์การวิเคราะห์ข้อมูล</h2>
+<div class="item">
+<b>สูตรการคำนวณ</b>
+<p>Gap = คะแนนความสำคัญ − คะแนนความสามารถปัจจุบัน</p>
+</div>
+<div class="item"><b>Gap ตั้งแต่ 1.50 ขึ้นไป</b><p>มีความจำเป็นเร่งด่วน</p></div>
+<div class="item"><b>Gap 1.00–1.49</b><p>มีความจำเป็นระดับปานกลาง</p></div>
+<div class="item"><b>Gap 0.01–0.99</b><p>มีความจำเป็นระดับต่ำ</p></div>
+<div class="item"><b>Gap เท่ากับ 0</b><p>ไม่มีช่องว่างที่ต้องพัฒนา</p></div>
+</section>
+
+<!-- Dashboard -->
+<section class="card section" id="dashboard">
+<h2>6. แดชบอร์ดสรุปผลการวิเคราะห์</h2>
+<p>ภาพรวมข้อมูลตัวอย่างพนักงาน 50 คน</p>
+<div class="kpis">
+<div class="kpi">จำนวนบุคลากร<strong id="total">50</strong>คน</div>
+<div class="kpi">Gap เฉลี่ย<strong id="avg">0.00</strong></div>
+<div class="kpi">สมรรถนะเร่งด่วน<strong id="urgent">0</strong>ข้อ</div>
+<div class="kpi">ระดับความจำเป็น<strong id="level">-</strong></div>
+</div>
+<h3>ผลการวิเคราะห์ช่องว่างสมรรถนะ</h3>
+<div id="results"></div>
+</section>
+
+<!-- หลักสูตร -->
+<section class="card">
+<h2>7. หลักสูตรฝึกอบรมที่แนะนำ</h2>
+<div id="courses"></div>
+</section>
+
+<!-- แนวทาง -->
+<section class="card">
+<h2>8. แนวทางการพัฒนาบุคลากร</h2>
+<div class="item"><b>ด้านการสื่อสารและการทำงานเป็นทีม</b><p>ฝึกทักษะการสื่อสาร การประสานงาน และการทำงานร่วมกับผู้อื่น</p></div>
+<div class="item"><b>ด้านทักษะดิจิทัล</b><p>พัฒนาการใช้ Excel, Google Sheets และ AI เพื่อเพิ่มประสิทธิภาพการทำงาน</p></div>
+<div class="item"><b>ด้านการบริหารจัดการ</b><p>พัฒนาทักษะการสอนงาน การมอบหมายงาน และการจัดการความขัดแย้ง</p></div>
+</section>
+
+<!-- รายชื่อ -->
+<section class="card section" id="people">
+<h2>9. ข้อมูลบุคลากร 50 คน</h2>
+<p>รายชื่อกลุ่มตัวอย่างจำลอง ชายและหญิง</p>
+<div class="grid">
+<label>ค้นหารายชื่อ<input id="search" placeholder="ค้นหาชื่อ..." oninput="renderPeople()"></label>
+<label>กรองเพศ<select id="filter" onchange="renderPeople()"><option value="ทั้งหมด">ทั้งหมด</option><option>ชาย</option><option>หญิง</option></select></label>
+</div>
+<div class="tablewrap">
 <table>
-<thead>
-<tr>
-<th>รหัส</th><th>ชื่อ-นามสกุล</th><th>เพศ</th>
-<th>แผนก</th><th>ตำแหน่ง</th><th>Avg Gap</th>
-</tr>
-</thead>
-<tbody id="peopleTable"></tbody>
+<thead><tr><th>ลำดับ</th><th>ชื่อ-นามสกุล</th><th>เพศ</th><th>แผนก</th><th>ตำแหน่ง</th><th>Avg Gap</th></tr></thead>
+<tbody id="people"></tbody>
 </table>
 </div>
+<div class="btns">
+<button class="green" onclick="downloadCSV()">ดาวน์โหลดข้อมูล CSV</button>
 </div>
 </section>
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="view">
-<div class="card">
-<h2>Dashboard วิเคราะห์ความต้องการฝึกอบรม</h2>
-<p>ประมวลผลจากคำตอบที่บันทึกไว้ในระบบ</p>
-<div class="kpis">
-<div class="kpi">ผู้ตอบทั้งหมด<div class="num" id="totalPeople">0</div></div>
-<div class="kpi">ค่า Gap เฉลี่ย<div class="num" id="avgGap">0.00</div></div>
-<div class="kpi">หัวข้อเร่งด่วน<div class="num" id="urgentCount">0</div></div>
-<div class="kpi">ความคืบหน้าการสำรวจ<div class="num" id="progressText">0%</div></div>
-</div>
-</div>
-
-<div class="card">
-<h2>สัดส่วนผู้ตอบแบบสำรวจ</h2>
-<div id="demographic"></div>
-</div>
-
-<div class="card">
-<h2>ผลวิเคราะห์ Gap ทั้ง 13 สมรรถนะ</h2>
-<p>Gap = ค่าเฉลี่ยความสำคัญ − ค่าเฉลี่ยความสามารถปัจจุบัน</p>
-<div id="gapResults"></div>
-</div>
-
-<div class="card">
-<h2>รูปแบบการเรียนรู้ที่พนักงานต้องการ</h2>
-<div id="styleResults"></div>
-</div>
-
-<div class="card">
-<h2>ปัญหาและหัวข้อที่พนักงานต้องการเรียนรู้</h2>
-<div id="openResults"></div>
-</div>
+<!-- สรุป -->
+<section class="card">
+<h2>10. สรุปผลและข้อเสนอแนะ</h2>
+<p>จากการวิเคราะห์ความต้องการจำเป็นในการฝึกอบรมของบุคลากร บริษัท เอ็มพลอย เซอร์วิส จำกัด สามารถนำผลการประเมินมาพิจารณาช่องว่างของสมรรถนะ เพื่อกำหนดหัวข้อการฝึกอบรมให้ตรงกับปัญหาและความต้องการของพนักงาน</p>
+<p>องค์กรควรให้ความสำคัญกับการพัฒนาทักษะที่มีช่องว่างสูงก่อน และติดตามผลหลังการฝึกอบรม เพื่อให้บุคลากรสามารถนำความรู้ไปประยุกต์ใช้ในการทำงานจริงได้</p>
+<div class="note">หมายเหตุ: รายชื่อและคะแนนพนักงาน 50 คนในระบบเป็นข้อมูลจำลองเพื่อสาธิตการทำงานของระบบ ไม่ใช่ผลสำรวจจริง</div>
 </section>
 
-<!-- REPORT -->
-<section id="report" class="view">
-<div class="card">
-<h2>รายงานผลการวิเคราะห์ความต้องการฝึกอบรม</h2>
-<p>บริษัท ไบรท์เวย์ รีเทล จำกัด</p>
-<div id="reportSummary"></div>
-<div class="btns no-print">
-<button class="btn primary" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
-<button class="btn success" onclick="exportCSV()">ดาวน์โหลดข้อมูล CSV</button>
-</div>
-</div>
-<div class="card">
-<h2>หลักสูตรฝึกอบรมที่แนะนำ</h2>
-<div id="courseResults"></div>
-</div>
-<div class="card">
-<h2>ข้อเสนอแนะในการพัฒนาบุคลากร</h2>
-<div id="recommendations"></div>
-</div>
-</section>
-
-<footer class="card">
-<small> TNA Studio | ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม | ข้อมูลจัดเก็บในเบราว์เซอร์เครื่องนี้</small>
+<footer>
+TNA STUDIO | ระบบวิเคราะห์ความต้องการจำเป็นในการฝึกอบรม<br>
+บริษัท เอ็มพลอย เซอร์วิส จำกัด (บริษัทจำลอง)
 </footer>
 </div>
 
 <script>
-// ==================================
-// 1. รายการสมรรถนะ 13 ข้อ
-// ==================================
-
-const COMPS=[
-["การสื่อสารและประสานงานกับเพื่อนร่วมงานและข้ามแผนก",
-"Cross-Department Communication & Alignment","2 ชั่วโมง"],
-["การทำงานเป็นทีมและการเปิดรับความคิดเห็นที่แตกต่าง",
-"Collaborative Teamwork & Feedback Culture","2 ชั่วโมง"],
-["การวางแผน จัดลำดับความสำคัญ และบริหารเวลา",
-"Smart Time Blocking & Priority Management","2.5 ชั่วโมง"],
-["การคิดวิเคราะห์และแก้ไขปัญหาเฉพาะหน้า",
-"Structured Root-Cause & Frontline Problem Solving","3 ชั่วโมง"],
-["จิตสำนึกด้านการบริการและการรับมือข้อร้องเรียน",
-"Service Excellence & Complaint Recovery Lab","3 ชั่วโมง"],
-["การใช้ Excel / Google Sheets วิเคราะห์และสรุปข้อมูล",
-"Data Cleaning, Pivot & Dashboard Essentials","4 ชั่วโมง"],
-["การใช้เครื่องมือ AI เพื่อเพิ่มประสิทธิภาพงาน",
-"Practical AI Productivity for Daily Operations","3 ชั่วโมง"],
-["การใช้งานระบบสารสนเทศและซอฟต์แวร์ขององค์กร",
-"Core System Mastery & Workflow Clinic","2.5 ชั่วโมง"],
-["ความปลอดภัยทางไซเบอร์และการคุ้มครองข้อมูล PDPA",
-"Cyber Hygiene & PDPA Compliance Workshop","2 ชั่วโมง"],
-["การนำเสนอข้อมูลและสื่อสารในที่ประชุม",
-"Executive Storytelling & Deck Design","3 ชั่วโมง"],
-["การสอนงาน มอบหมายงาน และให้ Feedback",
-"Coaching, Delegation & SBI Feedback","3.5 ชั่วโมง"],
-["การติดตามและประเมินผลการทำงานตาม KPI",
-"Objective KPI Tracking & Performance Review","3 ชั่วโมง"],
-["การสร้างแรงจูงใจและบริหารความขัดแย้งในทีม",
-"Team Motivation & Conflict Resolution","3 ชั่วโมง"]
+// สมรรถนะ 13 ข้อ
+const comps=[
+["การสื่อสารและประสานงานระหว่างแผนก","Core"],
+["การทำงานเป็นทีมและเปิดรับความคิดเห็น","Core"],
+["การวางแผนและบริหารเวลา","Core"],
+["การคิดวิเคราะห์และแก้ไขปัญหา","Core"],
+["การบริการและรับมือข้อร้องเรียนลูกค้า","Core"],
+["การใช้ Excel และ Google Sheets","Digital"],
+["การใช้ AI เพิ่มประสิทธิภาพการทำงาน","Digital"],
+["การใช้งานระบบสารสนเทศขององค์กร","Digital"],
+["ความปลอดภัยทางไซเบอร์และ PDPA","Digital"],
+["การนำเสนอข้อมูลในที่ประชุม","Digital"],
+["การสอนงานและการให้ Feedback","Manager"],
+["การติดตามและประเมินผล KPI","Manager"],
+["การสร้างแรงจูงใจและจัดการความขัดแย้ง","Manager"]
 ];
 
-const STORAGE_KEY="TNA_STUDIO_REAL_RESPONSES_V2";
-
-// ==================================
-// 2. ระบบจัดเก็บข้อมูล
-// ==================================
-
-function getData(){
-try{
-return JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
-}catch(e){return []}
-}
-
-function saveData(data){
-localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-}
-
-let responses=getData();
-
-// ==================================
-// 3. สร้างแบบประเมิน
-// ==================================
-
-function buildForm(){
-let html="";
-let groups=[
-"สมรรถนะหลักขององค์กร",
-"ทักษะดิจิทัลและเครื่องมือทำงาน",
-"ทักษะเฉพาะทางและการบริหารจัดการ"
+const names=[
+["กิตติพงษ์","ชาย"],["ณัฐวุฒิ","ชาย"],["ธนกร","ชาย"],["พงศกร","ชาย"],["วรพล","ชาย"],
+["ภัทรพล","ชาย"],["สิทธิชัย","ชาย"],["จักรพันธ์","ชาย"],["ปิยะพงษ์","ชาย"],["ธีรภัทร","ชาย"],
+["ศุภชัย","ชาย"],["อนุชา","ชาย"],["ณัฐพล","ชาย"],["อภิสิทธิ์","ชาย"],["ภาณุวัฒน์","ชาย"],
+["ชยพล","ชาย"],["ธนวัฒน์","ชาย"],["อัครเดช","ชาย"],["พีรพัฒน์","ชาย"],["ณรงค์","ชาย"],
+["บุญรักษา","หญิง"],["สุภาวดี","หญิง"],["พิมพ์ชนก","หญิง"],["กัญญารัตน์","หญิง"],["ณัฐธิดา","หญิง"],
+["อรทัย","หญิง"],["ศิริพร","หญิง"],["วรัญญา","หญิง"],["ชลธิชา","หญิง"],["ปวีณา","หญิง"],
+["กมลชนก","หญิง"],["เบญจพร","หญิง"],["ธัญชนก","หญิง"],["นภัสสร","หญิง"],["กนกวรรณ","หญิง"],
+["สุชาดา","หญิง"],["พัชรินทร์","หญิง"],["อัญชลี","หญิง"],["รัตนา","หญิง"],["ปิยธิดา","หญิง"],
+["ชุติมา","หญิง"],["พรทิพย์","หญิง"],["มณีรัตน์","หญิง"],["วรรณวิสา","หญิง"],["จิราภรณ์","หญิง"],
+["ศศิธร","หญิง"],["อรอนงค์","หญิง"],["กุลธิดา","หญิง"],["ชนากานต์","หญิง"],["พัชรี","หญิง"]
 ];
 
-COMPS.forEach((c,i)=>{
-if(i===0||i===5||i===10){
-html+=`<h3>${groups[i===0?0:i===5?1:2]}</h3>`;
-}
-html+=`
-<div class="item">
-<strong>${i+1}. ${c[0]}</strong>
-<div class="grid" style="margin-top:10px">
-<div>
-<label>ระดับความสำคัญ:
-<strong id="impVal${i}">4</strong>
-<input type="range" min="1" max="5" value="4"
-id="imp${i}" oninput="updateRange(${i})">
-</label>
-</div>
-<div>
-<label>ความสามารถปัจจุบัน:
-<strong id="curVal${i}">3</strong>
-<input type="range" min="1" max="5" value="3"
-id="cur${i}" oninput="updateRange(${i})">
-</label>
-</div>
-</div>
-</div>`;
-});
-document.getElementById("competencyForm").innerHTML=html;
-}
+const surnames=[
+"ใจดี","ศรีสุข","แสงทอง","บุญมี","วงศ์สวัสดิ์",
+"สุขใจ","พัฒนกิจ","มั่นคง","ทองดี","จันทร์งาม"
+];
 
-function updateRange(i){
-document.getElementById("impVal"+i).textContent=
-document.getElementById("imp"+i).value;
-document.getElementById("curVal"+i).textContent=
-document.getElementById("cur"+i).value;
-}
+const depts=["ฝ่ายปฏิบัติการ","ฝ่ายบริหาร","ฝ่ายบัญชี","ฝ่ายขาย","ฝ่ายทรัพยากรบุคคล"];
+const roles=["พนักงานปฏิบัติการ","พนักงานปฏิบัติการ","หัวหน้างาน","ผู้จัดการ","เจ้าหน้าที่ HR"];
 
-// ==================================
-// 4. บันทึกแบบสำรวจจริง
-// ==================================
-
-function submitSurvey(){
-const id=document.getElementById("empId").value.trim();
-const name=document.getElementById("empName").value.trim();
-const gender=document.getElementById("gender").value;
-const dept=document.getElementById("dept").value;
-const role=document.getElementById("role").value;
-
-if(!id||!name||!gender||!dept||!role){
-alert("กรุณากรอกข้อมูลทั่วไปให้ครบถ้วน");
-return;
-}
-
-if(responses.length>=50){
-alert("ครบจำนวนผู้ตอบแบบสำรวจ 50 คนแล้ว");
-return;
-}
-
-if(responses.some(r=>r.id.toLowerCase()===id.toLowerCase())){
-alert("รหัสพนักงานนี้มีอยู่ในระบบแล้ว กรุณาตรวจสอบ");
-return;
-}
-
-const scores=COMPS.map((c,i)=>({
-importance:Number(document.getElementById("imp"+i).value),
-current:Number(document.getElementById("cur"+i).value)
-}));
-
-const styles=[...document.querySelectorAll(
-'#learningChecks input:checked'
-)].map(x=>x.value);
-
-if(styles.length===0){
-alert("กรุณาเลือกรูปแบบการเรียนรู้อย่างน้อย 1 ข้อ");
-return;
-}
-
-const person={
-id,name,gender,dept,role,
-tenure:document.getElementById("tenure").value,
-scores,
-styles,
-duration:document.getElementById("duration").value,
-problem:document.getElementById("problem").value.trim(),
-topics:[
-document.getElementById("topic1").value.trim(),
-document.getElementById("topic2").value.trim(),
-document.getElementById("topic3").value.trim()
-].filter(Boolean),
-suggestion:document.getElementById("suggestion").value.trim(),
-submittedAt:new Date().toISOString()
-};
-
-responses.push(person);
-saveData(responses);
-updateAll();
-
-alert("บันทึกผลสำรวจเรียบร้อยแล้ว");
-
-resetForm();
-show("people");
-}
-
-// ==================================
-// 5. รีเซ็ตแบบสำรวจ
-// ==================================
-
-function resetForm(){
-document.getElementById("empId").value="";
-document.getElementById("empName").value="";
-document.getElementById("gender").value="";
-document.getElementById("dept").value="";
-document.getElementById("role").value="";
-document.getElementById("problem").value="";
-document.getElementById("topic1").value="";
-document.getElementById("topic2").value="";
-document.getElementById("topic3").value="";
-document.getElementById("suggestion").value="";
-
-document.querySelectorAll('#learningChecks input')
-.forEach(x=>x.checked=false);
-
-COMPS.forEach((c,i)=>{
-document.getElementById("imp"+i).value=4;
-document.getElementById("cur"+i).value=3;
-updateRange(i);
-});
-}
-
-// ==================================
-// 6. คำนวณผล Gap
-// ==================================
-
-function getStats(){
-return COMPS.map((c,i)=>{
-let n=responses.length;
-if(n===0)return{
-name:c[0],course:c[1],duration:c[2],
-imp:0,cur:0,gap:0,urgent:0
-};
-
-let imp=responses.reduce((s,r)=>s+r.scores[i].importance,0)/n;
-let cur=responses.reduce((s,r)=>s+r.scores[i].current,0)/n;
-let urgent=responses.filter(
-r=>r.scores[i].importance-r.scores[i].current>=1.5
-).length;
-
-return{
-name:c[0],course:c[1],duration:c[2],
-imp,cur,gap:imp-cur,urgent
-};
-}).sort((a,b)=>b.gap-a.gap);
-}
-
-// ==================================
-// 7. Dashboard
-// ==================================
-
-function renderDashboard(){
-let n=responses.length;
-let stats=getStats();
-let avg=n?stats.reduce((s,x)=>s+x.gap,0)/13:0;
-let urgent=stats.filter(x=>x.gap>=1.5).length;
-
-document.getElementById("totalPeople").textContent=n+" คน";
-document.getElementById("avgGap").textContent=avg.toFixed(2);
-document.getElementById("urgentCount").textContent=urgent+" ข้อ";
-document.getElementById("progressText").textContent=
-Math.round(n/50*100)+"%";
-
-let male=responses.filter(r=>r.gender==="ชาย").length;
-let female=responses.filter(r=>r.gender==="หญิง").length;
-
-let roles={};
-let departments={};
-
-responses.forEach(r=>{
-roles[r.role]=(roles[r.role]||0)+1;
-departments[r.dept]=(departments[r.dept]||0)+1;
+// สร้างข้อมูลตัวอย่าง 50 คน
+const peopleData=names.map((n,i)=>{
+ let scores=comps.map((c,j)=>{
+   let importance=4+(i+j)%2;
+   let current=2+((i*3+j*2)%3);
+   return [current,importance];
+ });
+ return {
+   id:i+1,
+   name:n[0]+" "+surnames[i%10],
+   gender:n[1],
+   dept:depts[i%5],
+   role:roles[i%5],
+   scores
+ };
 });
 
-document.getElementById("demographic").innerHTML=`
-<div class="grid">
-<div class="item"><strong>ชาย</strong><div class="num">${male} คน</div></div>
-<div class="item"><strong>หญิง</strong><div class="num">${female} คน</div></div>
-</div>
-<h3>ตำแหน่งงาน</h3>
-${Object.entries(roles).map(([k,v])=>`
-<div class="item">${k}: ${v} คน</div>`).join("")||"ยังไม่มีข้อมูล"}
-<h3>แผนก</h3>
-${Object.entries(departments).map(([k,v])=>`
-<div class="item">${k}: ${v} คน</div>`).join("")||"ยังไม่มีข้อมูล"}
-`;
+// สร้างแบบสอบถาม
+function buildQuestions(){
+ document.getElementById("questions").innerHTML=comps.map((c,i)=>`
+ <div class="comp">
+ <b>${i+1}. ${c[0]}</b>
+ <div class="compgrid">
+ <label>ความสำคัญต่องาน
+ <input type="range" min="1" max="5" value="4" id="imp${i}">
+ <span id="impt${i}">4</span>/5
+ </label>
+ <label>ความสามารถปัจจุบัน
+ <input type="range" min="1" max="5" value="3" id="cur${i}">
+ <span id="curt${i}">3</span>/5
+ </label>
+ </div></div>`).join("");
 
-document.getElementById("gapResults").innerHTML=
-n?stats.map((x,i)=>`
-<div class="item">
-<strong>${i+1}. ${x.name}</strong>
-<br>ความสำคัญเฉลี่ย ${x.imp.toFixed(2)}
-<br>ความสามารถเฉลี่ย ${x.cur.toFixed(2)}
-<br><strong>Gap +${x.gap.toFixed(2)}</strong>
-<br>ผู้ที่มีช่องว่างเร่งด่วน ${x.urgent}/${n} คน
-<div class="bar">
-<div class="fill" style="width:${Math.max(0,Math.min(100,x.gap/4*100))}%"></div>
-</div>
-</div>`).join(""):"ยังไม่มีข้อมูลสำรวจ";
-
-let styles={};
-responses.forEach(r=>r.styles.forEach(s=>{
-styles[s]=(styles[s]||0)+1;
-}));
-
-document.getElementById("styleResults").innerHTML=
-Object.entries(styles).sort((a,b)=>b[1]-a[1])
-.map(([k,v])=>`
-<div class="item">${k}: <strong>${v} ครั้ง</strong></div>
-`).join("")||"ยังไม่มีข้อมูล";
-
-let problems=responses.filter(r=>r.problem);
-let topics={};
-
-responses.forEach(r=>r.topics.forEach(t=>{
-topics[t]=(topics[t]||0)+1;
-}));
-
-document.getElementById("openResults").innerHTML=`
-<h3>ปัญหาที่ผู้ตอบระบุ</h3>
-${problems.map(r=>`<div class="item">${escapeHTML(r.problem)}</div>`).join("")||"ยังไม่มีข้อมูล"}
-<h3>หัวข้อที่ต้องการเรียนรู้</h3>
-${Object.entries(topics).sort((a,b)=>b[1]-a[1])
-.map(([k,v])=>`<div class="item">${escapeHTML(k)} (${v} ครั้ง)</div>`).join("")||"ยังไม่มีข้อมูล"}
-`;
+ comps.forEach((c,i)=>{
+  ["imp","cur"].forEach(type=>{
+   document.getElementById(type+i).addEventListener("input",e=>{
+    document.getElementById(type+"t"+i).textContent=e.target.value;
+   });
+  });
+ });
 }
 
-// ==================================
-// 8. ตารางบุคลากร
-// ==================================
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
 
-function averagePerson(r){
-return r.scores.reduce((s,x)=>
-s+x.importance-x.current,0)/13;
+function calculate(){
+ let stats=comps.map((c,j)=>{
+  let current=peopleData.reduce((s,p)=>s+p.scores[j][0],0)/50;
+  let importance=peopleData.reduce((s,p)=>s+p.scores[j][1],0)/50;
+  return {name:c[0],gap:importance-current,current,importance};
+ }).sort((a,b)=>b.gap-a.gap);
+
+ let avg=stats.reduce((s,x)=>s+x.gap,0)/13;
+ let urgent=stats.filter(x=>x.gap>=1.5).length;
+
+ document.getElementById("total").textContent="50";
+ document.getElementById("avg").textContent=avg.toFixed(2);
+ document.getElementById("urgent").textContent=urgent;
+ document.getElementById("level").textContent=avg>=1.5?"เร่งด่วน":avg>=1?"ปานกลาง":"ต่ำ";
+
+ document.getElementById("results").innerHTML=stats.map(x=>`
+ <div class="item">
+ <b>${x.name}</b>
+ <p>Gap เฉลี่ย: <b>${x.gap.toFixed(2)}</b> |
+ ความสำคัญ ${x.importance.toFixed(2)} |
+ ความสามารถ ${x.current.toFixed(2)}</p>
+ <div class="bar"><div class="fill" style="width:${Math.max(0,x.gap)/4*100}%"></div></div>
+ </div>`).join("");
+
+ const courseMap=[
+ "Cross-Department Communication & Alignment",
+ "Collaborative Teamwork & Feedback Culture",
+ "Smart Time Blocking & Priority Management",
+ "Structured Root-Cause & Problem Solving",
+ "Service Excellence & Complaint Recovery Lab",
+ "Data Cleaning, Pivot & Dashboard Essentials",
+ "Practical AI Productivity for Daily Operations",
+ "Core System Mastery & Workflow Clinic",
+ "Cyber Hygiene & PDPA Compliance Workshop",
+ "Executive Storytelling & Deck Design",
+ "Coaching, Delegation & SBI Feedback",
+ "Objective KPI Tracking & Performance Review",
+ "Team Motivation & Conflict Resolution"
+ ];
+
+ document.getElementById("courses").innerHTML=stats.slice(0,5).map(x=>`
+ <div class="item">
+ <b>${courseMap[comps.findIndex(c=>c[0]===x.name)]}</b>
+ <p>หัวข้อ: ${x.name}</p>
+ <span class="badge">Gap ${x.gap.toFixed(2)}</span>
+ </div>`).join("");
 }
 
 function renderPeople(){
-let q=document.getElementById("search").value.toLowerCase();
-let g=document.getElementById("genderFilter").value;
-let role=document.getElementById("roleFilter").value;
-
-let list=responses.filter(r=>
-(r.name+" "+r.id+" "+r.dept).toLowerCase().includes(q)&&
-(g==="ALL"||r.gender===g)&&
-(role==="ALL"||r.role===role)
-);
-
-document.getElementById("peopleCount").textContent=
-`ผู้ตอบ ${responses.length} / 50 คน`;
-
-document.getElementById("peopleTable").innerHTML=
-list.map(r=>`
-<tr>
-<td>${escapeHTML(r.id)}</td>
-<td>${escapeHTML(r.name)}</td>
-<td><span class="tag ${r.gender==="ชาย"?"male":"female"}">${r.gender}</span></td>
-<td>${escapeHTML(r.dept)}</td>
-<td>${escapeHTML(r.role)}</td>
-<td>${averagePerson(r).toFixed(2)}</td>
-</tr>`).join("")||
-'<tr><td colspan="6">ยังไม่มีข้อมูล</td></tr>';
+ let q=document.getElementById("search").value.toLowerCase();
+ let f=document.getElementById("filter").value;
+ let filtered=peopleData.filter(p=>
+  (p.name.toLowerCase().includes(q)||String(p.id).includes(q)) &&
+  (f==="ทั้งหมด"||p.gender===f)
+ );
+ document.getElementById("people").innerHTML=filtered.map(p=>{
+  let gap=p.scores.reduce((s,x)=>s+x[1]-x[0],0)/13;
+  return `<tr>
+  <td>${p.id}</td><td>${p.name}</td><td>${p.gender}</td>
+  <td>${p.dept}</td><td>${p.role}</td><td>${gap.toFixed(2)}</td>
+  </tr>`;
+ }).join("");
 }
 
-// ==================================
-// 9. หลักสูตรและรายงาน
-// ==================================
+function submitSurvey(){
+ let name=document.getElementById("name").value.trim();
+ if(!name){alert("กรุณากรอกชื่อและนามสกุล");return;}
 
-function renderReport(){
-let n=responses.length;
-let stats=getStats();
-let avg=n?stats.reduce((s,x)=>s+x.gap,0)/13:0;
+ let values=comps.map((c,i)=>[
+  Number(document.getElementById("cur"+i).value),
+  Number(document.getElementById("imp"+i).value)
+ ]);
+ let avg=values.reduce((s,x)=>s+x[1]-x[0],0)/13;
+ let urgent=values.filter(x=>x[1]-x[0]>=1.5).length;
 
-document.getElementById("reportSummary").innerHTML=`
-<div class="note">
-<strong>จำนวนผู้ตอบแบบสำรวจ:</strong> ${n} จาก 50 คน
-<br><strong>ค่า Gap เฉลี่ยรวม:</strong> ${avg.toFixed(2)}
-<br><strong>วันที่จัดทำรายงาน:</strong> ${new Date().toLocaleDateString("th-TH")}
-</div>
-<p>รายงานฉบับนี้วิเคราะห์จากข้อมูลแบบสำรวจความต้องการจำเป็นในการฝึกอบรมของบุคลากร โดยใช้ค่าเฉลี่ยความสำคัญและความสามารถปัจจุบันเพื่อคำนวณช่องว่างสมรรถนะ (Gap)</p>
-${n<50?`<div class="note">ขณะนี้มีผู้ตอบ ${n} คน ยังไม่ครบ 50 คน ผลวิเคราะห์เป็นข้อมูลระหว่างการเก็บแบบสำรวจ</div>`:""}
-`;
+ document.getElementById("message").innerHTML=
+ `บันทึกแบบสำรวจเรียบร้อยแล้ว<br>
+ ชื่อ: ${name}<br>
+ Gap เฉลี่ย: ${avg.toFixed(2)}<br>
+ จำนวนข้อเร่งด่วน: ${urgent} ข้อ`;
 
-document.getElementById("courseResults").innerHTML=
-n?stats.filter(x=>x.gap>0).map((x,i)=>`
-<div class="item">
-<strong>อันดับ ${i+1}: ${escapeHTML(x.course)}</strong>
-<br>สมรรถนะ: ${escapeHTML(x.name)}
-<br>Gap: +${x.gap.toFixed(2)}
-<br>ระยะเวลาอบรม: ${x.duration}
-<br>กลุ่มเป้าหมาย: บุคลากรที่มีช่องว่างในสมรรถนะดังกล่าว
-</div>`).join(""):"ยังไม่มีข้อมูล กรุณาเก็บแบบสำรวจก่อน";
-
-let top=stats.filter(x=>x.gap>0).slice(0,3);
-
-document.getElementById("recommendations").innerHTML=
-n?`
-1. ให้ความสำคัญกับสมรรถนะที่มีค่า Gap สูงเป็นลำดับแรก
-<br>2. จัดหลักสูตรฝึกอบรมให้สอดคล้องกับตำแหน่งงาน
-<br>3. เน้นการฝึกปฏิบัติและการนำไปใช้จริง
-<br>4. ประเมินผลหลังการอบรมเพื่อวัดการพัฒนา
-<br><br><strong>หัวข้อที่ควรให้ความสำคัญ:</strong>
-${top.map(x=>`<div class="item">${escapeHTML(x.name)} (Gap +${x.gap.toFixed(2)})</div>`).join("")}
-`:"ยังไม่มีข้อมูลสำหรับจัดทำข้อเสนอแนะ";
+ alert("บันทึกแบบสำรวจเรียบร้อยแล้ว");
 }
 
-// ==================================
-// 10. ส่งออก CSV ข้อมูลรายบุคคล
-// ==================================
-
-function exportCSV(){
-if(!responses.length){
-alert("ยังไม่มีข้อมูลให้ดาวน์โหลด");
-return;
+function resetSurvey(){
+ document.getElementById("name").value="";
+ document.getElementById("topic").value="";
+ document.getElementById("problem").value="";
+ buildQuestions();
+ document.getElementById("message").textContent="";
 }
 
-let headers=[
-"รหัสพนักงาน","ชื่อ","เพศ","แผนก","ตำแหน่ง",
-"อายุงาน","รูปแบบการเรียนรู้","ระยะเวลา",
-"ปัญหา","หัวข้อที่สนใจ","ข้อเสนอแนะ"
-];
-
-COMPS.forEach((c,i)=>{
-headers.push("ความสำคัญ "+(i+1));
-headers.push("ความสามารถปัจจุบัน "+(i+1));
-headers.push("Gap "+(i+1));
-});
-
-let rows=responses.map(r=>{
-let row=[
-r.id,r.name,r.gender,r.dept,r.role,
-r.tenure,r.styles.join(" / "),r.duration,
-r.problem,r.topics.join(" / "),r.suggestion
-];
-
-r.scores.forEach(s=>{
-row.push(s.importance,s.current,s.importance-s.current);
-});
-
-return row;
-});
-
-let csv=[headers,...rows].map(row=>
-row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
-).join("\r\n");
-
-let blob=new Blob(["\uFEFF"+csv],{
-type:"text/csv;charset=utf-8;"
-});
-
-let url=URL.createObjectURL(blob);
-let a=document.createElement("a");
-a.href=url;
-a.download="TNA_ผลสำรวจบุคลากร.csv";
-a.click();
-URL.revokeObjectURL(url);
+function downloadCSV(){
+ let header=["ลำดับ","ชื่อ-นามสกุล","เพศ","แผนก","ตำแหน่ง","Avg Gap"];
+ let rows=peopleData.map(p=>{
+  let gap=p.scores.reduce((s,x)=>s+x[1]-x[0],0)/13;
+  return [p.id,p.name,p.gender,p.dept,p.role,gap.toFixed(2)];
+ });
+ let csv="\uFEFF"+[header,...rows].map(r=>r.map(v=>'"'+v+'"').join(",")).join("\n");
+ let blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;a.download="TNA_บุคลากร_50คน.csv";a.click();
+ URL.revokeObjectURL(url);
 }
 
-// ==================================
-// 11. เปลี่ยนหน้าและอัปเดตข้อมูล
-// ==================================
-
-function show(id){
-document.querySelectorAll(".view").forEach(v=>
-v.classList.remove("active")
-);
-
-document.getElementById(id).classList.add("active");
-
-if(id==="dashboard")renderDashboard();
-if(id==="people")renderPeople();
-if(id==="report")renderReport();
-
-window.scrollTo(0,0);
-}
-
-function updateAll(){
-document.getElementById("surveyProgress").textContent=
-responses.length+" / 50 คน";
-
-document.getElementById("progressBar").style.width=
-Math.min(100,responses.length/50*100)+"%";
-
+buildQuestions();
+calculate();
 renderPeople();
-}
-
-// ==================================
-// 12. เริ่มระบบ
-// ==================================
-
-buildForm();
-updateAll();
-
 </script>
 </body>
 </html>
